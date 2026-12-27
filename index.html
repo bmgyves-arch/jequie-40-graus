@@ -187,6 +187,58 @@
     padding:12px 20px;cursor:pointer;min-height:62px}
   #btnRandom:active{transform:scale(.95)}
   #btnStart{flex:1;margin-top:0;min-height:62px}
+  /* ===== pause + aba de configurações ===== */
+  #pauseOverlay{display:none;z-index:20;background:rgba(58,22,2,.45);
+    padding:18px 16px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #pausePanel{width:min(430px,100%);max-height:calc(100dvh - 36px);overflow-y:auto;touch-action:pan-y;
+    -webkit-overflow-scrolling:touch;text-align:left;
+    background:linear-gradient(180deg,rgba(84,36,4,.97),rgba(58,22,2,.98));
+    border:3px solid #ffd23f;border-radius:24px;padding:18px 18px 16px;
+    box-shadow:0 18px 44px rgba(60,20,0,.55)}
+  #pausePanel h2{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:30px;line-height:1;
+    margin:0;text-align:center;color:#fff;text-shadow:0 3px 0 #c1440e}
+  #pausePanel h2 .deg{color:#ffd23f}
+  #pauseTabs{display:flex;gap:8px;margin:16px 0 4px;background:rgba(0,0,0,.28);
+    border-radius:999px;padding:5px}
+  .pauseTab{flex:1;min-height:48px;border:0;border-radius:999px;background:transparent;color:#ffe9c9;
+    font-family:'Baloo 2',sans-serif;font-weight:800;font-size:15px;letter-spacing:.03em;cursor:pointer}
+  .pauseTab.sel{background:#ff8a00;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+  .pauseTab:active{transform:scale(.97)}
+  .pausePane{display:none;padding-top:12px}
+  .pausePane.sel{display:block}
+  .pausePane p{font-size:15px;margin:4px 0 0;text-shadow:none;max-width:none;text-align:center}
+  .sensHead{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .sensHead label{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:17px;color:#ffd23f}
+  #sensValue{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:30px;line-height:1;color:#fff;
+    background:rgba(255,138,0,.28);border:2px solid rgba(255,210,63,.65);
+    border-radius:14px;padding:5px 12px;min-width:92px;text-align:center}
+  #sensDesc{font-size:13.5px;font-weight:700;color:#ffe9c9;margin-top:6px}
+  #sensSlider{-webkit-appearance:none;appearance:none;width:100%;height:48px;margin:8px 0 0;
+    background:transparent;cursor:pointer;touch-action:none}
+  #sensSlider::-webkit-slider-runnable-track{height:14px;border-radius:999px;
+    background:linear-gradient(90deg,#ffd23f,#ff8a00,#ff3d00);border:2px solid rgba(255,255,255,.75)}
+  #sensSlider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:36px;height:36px;
+    border-radius:50%;background:#fff;border:4px solid #ff8a00;margin-top:-13px;
+    box-shadow:0 4px 12px rgba(0,0,0,.45)}
+  #sensSlider::-moz-range-track{height:14px;border-radius:999px;
+    background:linear-gradient(90deg,#ffd23f,#ff8a00,#ff3d00);border:2px solid rgba(255,255,255,.75)}
+  #sensSlider::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;
+    border:4px solid #ff8a00;box-shadow:0 4px 12px rgba(0,0,0,.45)}
+  .sensScale{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;color:#ffe9c9}
+  #sensPresets{display:flex;gap:6px;flex-wrap:nowrap;margin-top:14px}
+  #sensPresets .chipBtn{flex:1;min-width:0;padding:10px 4px;font-size:13.5px;white-space:nowrap}
+  #sensHint{font-size:13.5px;font-weight:700;line-height:1.45;color:#ffe9c9;text-align:left;margin-top:14px}
+  #btnSensReset{margin-top:10px;background:none;border:0;color:#ffd23f;font-family:'Nunito',sans-serif;
+    font-weight:800;font-size:14px;text-decoration:underline;cursor:pointer;min-height:44px;padding:8px 4px}
+  .pauseActions{display:flex;gap:10px;align-items:stretch;margin-top:16px}
+  .pauseActions .bigbtn{flex:1;margin-top:0;min-height:60px;font-size:21px;padding:12px 10px;white-space:nowrap}
+  .pauseActions .ghostbtn{margin-top:0;min-height:60px;white-space:nowrap;padding:11px 18px}
+  @media (max-width:380px){
+    #pausePanel{padding:16px 14px 14px}
+    .pauseTab{font-size:13.5px}
+    #sensValue{font-size:26px;min-width:82px}
+    .pauseActions{flex-direction:column}
+  }
   #over{display:none}
   #over .stats{font-family:'Baloo 2',sans-serif;font-size:clamp(19px,5.4vw,26px);font-weight:800;margin-top:10px;text-shadow:0 2px 6px rgba(90,20,0,.6);line-height:1.4}
   #err{position:fixed;inset:auto 10px 10px 10px;z-index:50;background:#7a0c0c;color:#fff;font:700 13px monospace;padding:10px 14px;border-radius:10px;display:none;white-space:pre-wrap}
@@ -232,19 +284,19 @@
 
 <div class="overlay" id="menu">
   <h1>JEQUIÉ<br><span class="deg">40 GRAUS…</span><br>E SUBINDO</h1>
-  <p>A Cidade Sol perdeu o limite: 40°, 60°, 100°, infinito. Sobreviva sem virar churrasco!</p>
+  <p>A Cidade Sol perdeu o limite: 40°, 60°, 100°, infinito. Sobrevive sem virar churrasco!</p>
   <button class="bigbtn long" id="btnPlay">CRIAR PERSONAGEM</button>
-  <div class="how">Manche pra andar · PULAR pra pular · arraste a tela pra olhar.<br>
-  Água, ventilador, banho, piscina, ar, mercado, gelo
-  e a sombra da última mangueira da rua.<br>
-  No calor extremo o refresco trai, mas tudo recarrega mais rápido — aos 200° cai meteoro de fogo do céu e aos 250°… o diabinho aparece.</div>
+  <div class="how">Manche pra andar · PULAR · arrasta pra olhar (sensibilidade no pause).<br>
+  Refresco parado cansa: troca de lugar! E a piscina pode trair e virar sopa.<br>
+  Cuida da mangueira: se ela incendiar, a sombra some pra sempre!<br>
+  <b>100°</b> meteoros cada vez maiores (a cratera fica pegando fogo!) · <b>110°</b> chão de lava · <b>150°</b> o diabinho.</div>
   <div class="credit">
     <span class="who">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="2.4" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.3" fill="#ffd23f" stroke="none"/></svg>
       Feito por Brenno Yves
     </span>
     <a href="https://instagram.com/brennoyvesz" target="_blank" rel="noopener">@brennoyvesz</a> no Instagram
-    <span class="about">Sobreviva ao calor de Jequié, a Cidade Sol — sem virar churrasco.</span>
+    <span class="about">Sobrevive ao calor de Jequié, a Cidade Sol — sem virar churrasco.</span>
   </div>
 </div>
 
@@ -254,8 +306,8 @@
     <p>Do teu jeito, com a mochila de Jequié.</p>
   </div>
   <button id="btnBack" aria-label="Voltar ao menu">←</button>
-  <div id="creatorStage" aria-label="Prévia do personagem. Arraste para girar.">
-    <div id="dragHint">↔ Arraste para girar</div>
+  <div id="creatorStage" aria-label="Prévia do personagem. Arrasta pra girar.">
+    <div id="dragHint">↔ Arrasta pra girar</div>
     <div id="viewBtns">
       <button class="viewBtn sel" data-view="front">FRENTE</button>
       <button class="viewBtn" data-view="side">LADO</button>
@@ -294,7 +346,47 @@
       Feito por Brenno Yves
     </span>
     <a href="https://instagram.com/brennoyvesz" target="_blank" rel="noopener">@brennoyvesz</a> no Instagram
-    <span class="about">Sobreviva ao calor de Jequié, a Cidade Sol — sem virar churrasco.</span>
+    <span class="about">Sobrevive ao calor de Jequié, a Cidade Sol — sem virar churrasco.</span>
+  </div>
+</div>
+
+<div class="overlay" id="pauseOverlay" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+  <div id="pausePanel">
+    <h2 id="pauseTitle">PAUSADO <span class="deg">na sombra</span></h2>
+    <div id="pauseTabs" role="tablist" aria-label="Menu de pausa">
+      <button class="pauseTab" id="tabPause" role="tab" aria-selected="false" aria-controls="panePause">PAUSA</button>
+      <button class="pauseTab sel" id="tabSettings" role="tab" aria-selected="true" aria-controls="paneSettings">CONFIGURAÇÕES</button>
+    </div>
+
+    <div class="pausePane" id="panePause" role="tabpanel" aria-labelledby="tabPause">
+      <p>Respira um pouquinho. O calor espera — infelizmente.</p>
+      <div class="pauseActions">
+        <button class="bigbtn" id="btnResume">CONTINUAR ▶</button>
+      </div>
+    </div>
+
+    <div class="pausePane sel" id="paneSettings" role="tabpanel" aria-labelledby="tabSettings">
+      <div class="sensHead">
+        <label for="sensSlider">Sensibilidade da câmera</label>
+        <span id="sensValue">1,4x</span>
+      </div>
+      <div id="sensDesc">Equilibrada — um pouquinho mais rápida que antes.</div>
+      <input type="range" id="sensSlider" min="0.5" max="3" step="0.1" value="1.4"
+        aria-label="Sensibilidade da câmera, de 0,5 a 3 vezes">
+      <div class="sensScale"><span>0,5x · lenta</span><span>3,0x · turbo</span></div>
+      <div id="sensPresets">
+        <button class="chipBtn" data-sens="0.8">Lenta</button>
+        <button class="chipBtn" data-sens="1.4">Normal</button>
+        <button class="chipBtn" data-sens="2.2">Rápida</button>
+        <button class="chipBtn" data-sens="3">Turbo</button>
+      </div>
+      <p id="sensHint">Vale na hora: volta pro jogo e arrasta a tela pra girar a câmera. Fica salvo neste aparelho.</p>
+      <button id="btnSensReset">Restaurar o padrão (1,4x)</button>
+      <div class="pauseActions">
+        <button class="ghostbtn" id="btnPauseBack">← VOLTAR</button>
+        <button class="bigbtn" id="btnResume2">CONTINUAR ▶</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -311,9 +403,10 @@ var lerp=function(a,b,t){return a+(b-a)*t;};
 
 /* ================= estado ================= */
 var S={mode:'menu',heat:20,time:0,best:0,bestTemp:40,wave:0,waveIn:19,waveHeat:0,level:0,temp:40,maxTemp:40,
-  fanOn:false,fanFire:false,fanTimer:0,showerOn:false,lava:false,acOn:true,poolSoup:false,
+  fanOn:false,fanFire:false,fanTimer:0,showerOn:false,lava:false,acOn:true,poolSoup:false,poolFire:0,poolHot:0,inPoolHot:false,
+  zoneFatigue:{shower:0,ac:0,pool:0,fan:0,hammock:0,shade:0,umb:0},zoneWarn:{},
   cool:{water:0,pop:0,coco:0,gole:0,hose:0,ice:0,fan2:0,melon:0,sorvete:0,market:0,tree:0},
-  buff:{leque:0,gelado:0},treeSafe:0,threat:false,treeBurn:0,meteorIn:2.5,fireT:0,paused:false,goles:3,seen:{}};
+  buff:{leque:0,gelado:0},treeSafe:0,threat:false,treeBurn:0,treeHP:100,treeDead:false,meteorIn:2.5,fireT:0,paused:false,goles:3,seen:{}};
 var WAVE_MSGS=['O sol de Jequié acordou bravo!','Onda de calor! Corre pra sombra!','Até o asfalto tá pedindo água!','Jequié virou uma frigideira!','O ventilador tá chorando!','O termômetro pediu demissão!','Isso aqui já é outro planeta!','Nem o cacto aguenta mais!'];
 
 /* ================= áudio leve ================= */
@@ -407,8 +500,22 @@ function blob(x,z,r,op){var m=new THREE.Mesh(new THREE.CircleGeometry(r,24),
   m.rotation.x=-Math.PI/2;m.position.set(x,.03,z);m.renderOrder=1;scene.add(m);return m;}
 
 var SOLIDS=[];
-function solid(x,z,w,d){SOLIDS.push({x1:x-w/2,x2:x+w/2,z1:z-d/2,z2:z+d/2});}
-function collides(x,z){var r=.42;
+/* h = altura do objeto: prop baixo (banca, caixa, arbusto…) NÃO serve de escudo
+   contra explosão; só construção alta (casa/loja) pode barrar o dano em área. */
+function solid(x,z,w,d,h){SOLIDS.push({x1:x-w/2,x2:x+w/2,z1:z-d/2,z2:z+d/2,h:h||1.2});}
+function blastBlocked(x1,z1,x2,z2){ /* segmento impacto→jogador cruza algo alto? */
+  for(var i=0;i<SOLIDS.length;i++){var b=SOLIDS[i];
+    if(b.h<2.6)continue; /* objeto baixo/pequeno: a explosão passa por cima */
+    var dx=x2-x1,dz=z2-z1,t0=0,t1=1,ok=true;
+    if(Math.abs(dx)<1e-9){if(x1<b.x1||x1>b.x2)ok=false;}
+    else{var ta=(b.x1-x1)/dx,tb=(b.x2-x1)/dx;if(ta>tb){var tt=ta;ta=tb;tb=tt;}
+      t0=Math.max(t0,ta);t1=Math.min(t1,tb);if(t0>t1)ok=false;}
+    if(ok){if(Math.abs(dz)<1e-9){if(z1<b.z1||z1>b.z2)ok=false;}
+      else{var tc=(b.z1-z1)/dz,td=(b.z2-z1)/dz;if(tc>td){var tu=tc;tc=td;td=tu;}
+        t0=Math.max(t0,tc);t1=Math.min(t1,td);if(t0>t1)ok=false;}}
+    if(ok&&t1>0&&t0<1)return true;}
+  return false;}
+function collides(x,z){var r=.38;
   if(x<-11.3||x>11.3||z<-25.4||z>27.2)return true;
   for(var i=0;i<SOLIDS.length;i++){var s=SOLIDS[i];
     if(x>s.x1-r&&x<s.x2+r&&z>s.z1-r&&z<s.z2+r)return true;}
@@ -488,7 +595,7 @@ function house(x,z,c,flip,seed){
   plaque.position.set(-.55,2.1,2.83);g.add(plaque);                     /* número da casa */
   [[-2.9,3.1],[2.9,3.1]].forEach(function(p){                           /* vasinhos */
     cyl(.3,.24,.45,0xb5522a,p[0],.22,p[1],g);sph(.38,0x3e8e3a,p[0],.72,p[1],g);});
-  solid(x,z,5.9,7.5);                                                   /* COLISÃO da casa */
+  solid(x,z,5.9,7.5,5);                                                   /* COLISÃO da casa */
   return g;
 }
 var hzList=[-24,-14.4,-4.8,4.8,24]; /* esquerda: -14.4 vira mercado, 14.4 vira quintal */
@@ -513,7 +620,7 @@ function shop(x,z,flip,title,sub,bg,fg,awningC){
   sph(.07,0xffd23f,2.05,1.5,3,g);
   var awn=box(7.4,.1,1.5,0xffffff,0,3.55,3.35,g,stripesTex(awningC,'#ffffff'));
   awn.rotation.x=.4;
-  solid(x,z,6.1,7.9);
+  solid(x,z,6.1,7.9,5);
   return g;
 }
 var marketG=shop(-14.6,-14.4,true,'MERCADO GELADINHO','ar no talo · entra aí',0x1d7a4f,'#ffffff','#1d7a4f');
@@ -525,7 +632,7 @@ var acUnits=[];
   var fc=cyl(.34,.34,.08,0x9aa5b1,11.28,3.1,9.6+off);fc.rotation.z=Math.PI/2;acUnits.push(fc);});
 /* caixas e engradados na frente do mercado */
 [[ -10.6,-11.2,0xe63946],[-10.6,-10.4,0xffd23f],[-10.5,-17.6,0x2a9d4f]].forEach(function(p){
-  box(.85,.6,.85,p[2],p[0],.3,p[1],scene,TEX.wood);solid(p[0],p[1],.95,.95);});
+  box(.85,.6,.85,p[2],p[0],.3,p[1],scene,TEX.wood);solid(p[0],p[1],.85,.85);});
 
 /* ---------- OUTDOOR GIGANTE: mais uma praça ---------- */
 var boardFire,boardFlames=[],boardSmoke=[],boardMat=null;
@@ -587,11 +694,11 @@ var boardFire,boardFlames=[],boardSmoke=[],boardMat=null;
     solid(bx-4.2,-24.9,3,.5);}
   [[-4.4,-23.4],[4.6,-23.2],[0,-22.6]].forEach(function(p){
     var cone=cyl(.05,.34,.85,0xff6d00,p[0],.43,p[1]);box(.62,.1,.62,0xffffff,p[0],.5,p[1]);
-    solid(p[0],p[1],.6,.6);});
+    solid(p[0],p[1],.5,.5);});
   var sand=new THREE.Mesh(new THREE.ConeGeometry(2.1,1.5,14),mat(0xe3c184));
-  sand.position.set(-8.6,.75,-22.8);sand.castShadow=true;scene.add(sand);solid(-8.6,-22.8,3.4,3.4);
+  sand.position.set(-8.6,.75,-22.8);sand.castShadow=true;scene.add(sand);solid(-8.6,-22.8,3,3);
   var gravel=new THREE.Mesh(new THREE.ConeGeometry(1.7,1.2,12),mat(0x9a938a));
-  gravel.position.set(8.8,.6,-22.6);gravel.castShadow=true;scene.add(gravel);solid(8.8,-22.6,2.8,2.8);
+  gravel.position.set(8.8,.6,-22.6);gravel.castShadow=true;scene.add(gravel);solid(8.8,-22.6,2.4,2.4);
 })();
 
 /* placa da cidade + termômetro gigante */
@@ -659,7 +766,7 @@ var thermoFill,thermoBulb;
 
 /* ---------- A MANGUEIRA AMEAÇADA ---------- */
 var TREE={x:-7.4,z:5};
-var canopy=new THREE.Group(),shadeMesh,treeSigns=[],treeLeafMats=[],tireSwing=null;
+var canopy=new THREE.Group(),shadeMesh,treeSigns=[],treeLeafMats=[],tireSwing=null,treeBarkMat=null;
 (function(){
   /* casca com veios verticais */
   var barkTex=canvasTex(128,256,function(g,w,h){g.fillStyle='#7a4a26';g.fillRect(0,0,w,h);
@@ -668,7 +775,7 @@ var canopy=new THREE.Group(),shadeMesh,treeSigns=[],treeLeafMats=[],tireSwing=nu
       var x=Math.random()*w;g.moveTo(x,0);
       g.bezierCurveTo(x+8,h*.33,x-8,h*.66,x+4,h);g.stroke();}
     speckle(g,w,h,260,['#5d3a1e','#96683c'],.4,3);},2,1);
-  var barkMat=new THREE.MeshLambertMaterial({map:barkTex});
+  var barkMat=new THREE.MeshLambertMaterial({map:barkTex});treeBarkMat=barkMat;
   function trunkPiece(rt,rb,h,x,y,z,rz,rx){
     var m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,11),barkMat);
     m.position.set(x,y,z);m.rotation.z=rz||0;m.rotation.x=rx||0;
@@ -861,7 +968,7 @@ var POP={x:6.2,z:-7};
   [-0.65,0.65].forEach(function(x){var w=cyl(.34,.34,.12,0x333333,x,.34,.62,g);w.rotation.x=Math.PI/2;});
   [0xff5d8f,0xffb703,0x38bdf8,0x80ed99].forEach(function(c,i){
     box(.22,.55,.1,c,-.6+i*.4,1.98,.3,g);box(.07,.3,.07,0xe8c39e,-.6+i*.4,1.58,.3,g);});
-  solid(POP.x,POP.z,2.1,1.5);})();
+  solid(POP.x,POP.z,1.9,1.35);})();
 
 /* barraca de água de coco */
 var COCO={x:-6.2,z:11.5};
@@ -872,7 +979,7 @@ var COCO={x:-6.2,z:11.5};
   [[-.85,-.55],[.85,-.55],[-.85,.55],[.85,.55]].forEach(function(p){cyl(.05,.05,1.55,0x7a4a26,p[0],1.82,p[1],g);});
   for(var i=0;i<6;i++)sph(.3,0x3e8e3a,-.75+(i%3)*.7,1.42,-.25+((i/3)|0)*.55,g);
   cyl(.05,.05,.4,0xe63946,.35,1.85,.28,g);
-  solid(COCO.x,COCO.z,2.4,1.6);})();
+  solid(COCO.x,COCO.z,2.2,1.45);})();
 
 /* ---------- NOVOS REFRESCOS ---------- */
 /* piscina de plástico */
@@ -903,7 +1010,7 @@ var ICE={x:-6,z:19.6},iceCubes=[];
   box(1.78,.16,1.28,0x38bdf8,ICE.x,1,ICE.z);
   for(var i=0;i<7;i++){var c=box(.34,.3,.34,0xd8f4ff,ICE.x-.55+(i%3)*.52,1.22,ICE.z-.3+((i/3)|0)*.55);
     c.rotation.y=i*.7;iceCubes.push(c);}
-  solid(ICE.x,ICE.z,1.9,1.4);})();
+  solid(ICE.x,ICE.z,1.75,1.25);})();
 /* banca do leque */
 var FAN2={x:6.1,z:17.6};
 (function(){var g=new THREE.Group();g.position.set(FAN2.x,0,FAN2.z);g.rotation.y=.45;scene.add(g);
@@ -915,7 +1022,7 @@ var FAN2={x:6.1,z:17.6};
     var leque=new THREE.Mesh(new THREE.CircleGeometry(.52,14,0,Math.PI),
       new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide}));
     leque.position.set(-.65+i*.65,1.32,.25);leque.rotation.x=-.35;g.add(leque);});
-  solid(FAN2.x,FAN2.z,2.2,1.4);})();
+  solid(FAN2.x,FAN2.z,2,1.25);})();
 /* rede na sombra */
 var HAMMOCK={x:-8.7,z:8.9};
 (function(){cyl(.11,.14,2.1,0x7a4a26,HAMMOCK.x,1.05,HAMMOCK.z-1.7,scene,9,TEX.wood);
@@ -941,7 +1048,7 @@ var MELON={x:6.2,z:23};
     stripe.position.copy(m.position);stripe.rotation.y=i;g.add(stripe);}
   var slice=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.16,18,1,false,0,Math.PI),mat(0xff5d6c));
   slice.position.set(.15,1.12,.75);slice.rotation.set(Math.PI/2,0,Math.PI);g.add(slice);
-  solid(MELON.x,MELON.z,2.5,1.6);})();
+  solid(MELON.x,MELON.z,2.3,1.45);})();
 /* freezer de sorvete */
 var SORVETE={x:-6.4,z:-19};
 (function(){box(1.9,1.15,1.15,0xffffff,SORVETE.x,.58,SORVETE.z);
@@ -951,7 +1058,7 @@ var SORVETE={x:-6.4,z:-19};
     var cone=new THREE.Mesh(new THREE.ConeGeometry(.17,.5,9),mat(0xe0aa6e));
     cone.rotation.x=Math.PI;cone.position.set(SORVETE.x-.55+i*.55,1.62,SORVETE.z);scene.add(cone);
     sph(.24,c,SORVETE.x-.55+i*.55,1.98,SORVETE.z);});
-  solid(SORVETE.x,SORVETE.z,2.1,1.4);})();
+  solid(SORVETE.x,SORVETE.z,1.95,1.25);})();
 /* ar-condicionado da loja (zona) e mercado (zona) */
 var ACZONE={x:9.7,z:9.6},MARKET={x:-10.2,z:-14.4};
 
@@ -970,11 +1077,11 @@ for(var wi=0;wi<poleTops.length-1;wi++){[-.8,.8].forEach(function(off){
   cyl(.3,.37,2,0x2a9d4f,p[0],1,p[1],scene,10);
   cyl(.16,.19,.95,0x2a9d4f,p[0]+.47,1.3,p[1],scene,9);
   cyl(.16,.19,.75,0x2a9d4f,p[0]-.47,1.1,p[1],scene,9);
-  sph(.14,0xff5d8f,p[0],2.08,p[1]);solid(p[0],p[1],.95,.7);});
+  sph(.14,0xff5d8f,p[0],2.08,p[1]);solid(p[0],p[1],.8,.6);});
 /* arbustos nas calçadas */
 [[-9.6,-1.5],[9.7,-5.5],[-9.7,16.8],[9.7,20.5],[-9.6,-22.5]].forEach(function(p){
   sph(.62,0x3e8e3a,p[0],.5,p[1]);sph(.45,0x4da344,p[0]+.45,.42,p[1]+.3);
-  solid(p[0],p[1],1.15,.95);});
+  solid(p[0],p[1],1,.85);});
 
 /* ================= personagem (customizável) ================= */
 var SKIN_TONES=[0xffe0bd,0xf1c27d,0xe0ac69,0xc68642,0x9c6644,0x7b4a2b,0x54331f];
@@ -1070,6 +1177,29 @@ function pSph(r,material,x,y,z,parent){
   pBox(.58,.95,.2,parts.hair,0,-.42,-.3,parts.hairLongo);          /* costas do cabelo */
   pBox(.16,.7,.18,parts.hair,-.34,-.3,.08,parts.hairLongo);        /* mechas laterais */
   pBox(.16,.7,.18,parts.hair,.34,-.3,.08,parts.hairLongo);
+  /* longo cacheado: cachos volumosos em camadas, descendo pelas laterais e
+     costas até os ombros/costas — mesmo material, respeita a cor escolhida */
+  parts.hairLongoCacheado=new THREE.Group();head.add(parts.hairLongoCacheado);
+  (function(){
+    var g=parts.hairLongoCacheado,seed=0;
+    function curl(r,x,y,z){seed++;
+      var j=((seed*37)%5-2)*.018; /* variaçãozinha pra não ficar certinho demais */
+      var c=pSph(r,parts.hair,x+j,y+j*.6,z-j,g);c.scale.y=1.12;return c;}
+    /* topo volumoso */
+    for(var ti=0;ti<14;ti++){var ta=ti/14*Math.PI*2;
+      curl(.165,Math.cos(ta)*.28,.24+((ti*7)%3)*.07,Math.sin(ta)*.28);}
+    curl(.21,0,.4,-.02);curl(.18,-.16,.36,.1);curl(.18,.16,.36,.1);
+    /* franjinha de cachos na testa, sem tapar os olhos */
+    [-.26,-.13,0,.13,.26].forEach(function(x){curl(.125,x,.3,.29);});
+    /* cascata: fileiras ao redor da cabeça (menos o rosto), até as costas */
+    var rows=[[.06,.35,.16],[-.16,.39,.17],[-.38,.41,.17],[-.6,.4,.16],[-.8,.36,.15]];
+    rows.forEach(function(row,ri){
+      [-2.85,-2.4,-1.95,-1.5,-1.08,1.08,1.5,1.95,2.4,2.85,Math.PI].forEach(function(a){
+        curl(row[2],Math.sin(a)*row[1],row[0]+((ri%2)?.03:-.02),Math.cos(a)*row[1]*.92);});});
+    /* mechas da frente caindo nos ombros */
+    [-1,1].forEach(function(sd){
+      curl(.15,.4*sd,-.12,.16);curl(.155,.42*sd,-.36,.14);curl(.145,.41*sd,-.6,.12);});
+  })();
   /* chapéus */
   parts.hatBone=new THREE.Group();head.add(parts.hatBone);
   var cap=pSph(.39,pMat(0xe63946),0,.13,0,parts.hatBone);cap.scale.y=.62;
@@ -1146,6 +1276,7 @@ function applyLook(){
   parts.hairCurto.visible=LOOK.hair==='curto';
   parts.hairCacheado.visible=LOOK.hair==='cacheado';
   parts.hairLongo.visible=LOOK.hair==='longo';
+  parts.hairLongoCacheado.visible=LOOK.hair==='longo-cacheado';
   parts.hatBone.visible=LOOK.hat==='bone';
   parts.hatPalha.visible=LOOK.hat==='palha';
   parts.hatBucket.visible=LOOK.hat==='bucket';
@@ -1190,12 +1321,46 @@ function makePoints(n,color,size){
 var sparks=makePoints(110,0x7dd3fc,.15);   /* gotinhas de alívio */
 var fireP=makePoints(130,0xff7a1a,.2);     /* fogo/vapor quente */
 var bubbleP=makePoints(90,0xffc46b,.13);   /* asfalto borbulhando */
+var smokeP=makePoints(80,0x8a8a8a,.36);    /* fumaça da mangueira sofrendo */
 
-/* ================= METEOROS DE FOGO (a partir de 200°) ================= */
+/* ================= METEOROS DE FOGO (a partir de 100°) ================= */
 var camShake=0;
 function restoreTree(){treeLeafMats.forEach(function(o){
   o.m.emissive.setHex(0x000000);o.m.color.copy(o.base);});}
-var meteors=[],explosions=[],scorches=[];
+/* ================= SAÚDE DA MANGUEIRA =================
+   Ela sofre com o calor, meteoro, lava perto, bola de fogo e motosserra.
+   Cuidar (USAR perto dela: regar / proteger / apagar) restaura a saúde.
+   Se zerar, incendeia de vez: vira carvão, a sombra some e fica inútil
+   pelo resto da partida. */
+var LEAF_YELLOW=new THREE.Color(0xb7a83a),LEAF_DRY=new THREE.Color(0x9a5a24),
+    LEAF_CHAR=new THREE.Color(0x4a2c14);
+function damageTree(amount){
+  if(S.treeDead||S.mode!=='play'||amount<=0)return;
+  var before=S.treeHP;
+  S.treeHP=clamp(S.treeHP-amount,0,100);
+  if(S.treeHP<=0){killTree();return;}
+  if(before>55&&S.treeHP<=55)
+    toast('A mangueira tá murchando no calor! Rega ela com USAR perto dela',true);
+  else if(before>30&&S.treeHP<=30)
+    toast('A mangueira tá quase pegando fogo! Cuida dela!',true);}
+function healTree(amount){if(!S.treeDead)S.treeHP=clamp(S.treeHP+amount,0,100);}
+function killTree(){
+  S.treeDead=true;S.treeHP=0;S.treeBurn=0;S.threat=false;
+  canopy.visible=false;shadeMesh.visible=false;
+  if(treeBarkMat)treeBarkMat.color.set(0x35302c); /* tronco de carvão */
+  fireP.burst(TREE.x,3.2,TREE.z,70,4.4,4.6);
+  fireP.burst(TREE.x,5.4,TREE.z,50,3.6,3.6);
+  smokeP.burst(TREE.x,5.8,TREE.z,26,2.2,1.5);
+  noise(1.1,.22,520);tone(220,44,1,'sawtooth',.12);
+  camShake=Math.max(camShake,.5);
+  showBanner('A MANGUEIRA VIROU CARVÃO!\nIncendiou de vez… sem sombra pra ninguém');}
+function resetTree(){
+  S.treeHP=100;S.treeDead=false;
+  canopy.visible=true;canopy.position.y=0;canopy.scale.set(1,1,1);
+  shadeMesh.visible=true;
+  if(treeBarkMat)treeBarkMat.color.set(0xffffff);
+  restoreTree();}
+var meteors=[],explosions=[],scorches=[],craterFires=[],craterPushT=0;
 (function(){
   for(var i=0;i<10;i++){
     var g=new THREE.Group();g.visible=false;scene.add(g);
@@ -1215,13 +1380,13 @@ var meteors=[],explosions=[],scorches=[];
     var marker=new THREE.Group();marker.visible=false;scene.add(marker);
     var disc=new THREE.Mesh(new THREE.CircleGeometry(1,30),
       new THREE.MeshBasicMaterial({color:0xff3d00,transparent:true,opacity:.2,depthWrite:false}));
-    disc.rotation.x=-Math.PI/2;disc.position.y=.055;disc.renderOrder=3;marker.add(disc);
+    disc.rotation.x=-Math.PI/2;disc.position.y=.16;disc.renderOrder=3;marker.add(disc);
     var ring=new THREE.Mesh(new THREE.RingGeometry(.9,1,36),
       new THREE.MeshBasicMaterial({color:0xff2a00,transparent:true,opacity:.95,depthWrite:false,side:THREE.DoubleSide}));
-    ring.rotation.x=-Math.PI/2;ring.position.y=.07;ring.renderOrder=4;marker.add(ring);
+    ring.rotation.x=-Math.PI/2;ring.position.y=.175;ring.renderOrder=4;marker.add(ring);
     var shrink=new THREE.Mesh(new THREE.RingGeometry(.86,1,36),
       new THREE.MeshBasicMaterial({color:0xffd23f,transparent:true,opacity:.9,depthWrite:false,side:THREE.DoubleSide}));
-    shrink.rotation.x=-Math.PI/2;shrink.position.y=.085;shrink.renderOrder=5;marker.add(shrink);
+    shrink.rotation.x=-Math.PI/2;shrink.position.y=.19;shrink.renderOrder=5;marker.add(shrink);
     var beam=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,7,8),
       new THREE.MeshBasicMaterial({color:0xff8a3c,transparent:true,opacity:.3,depthWrite:false}));
     beam.position.y=3.5;marker.add(beam);
@@ -1234,17 +1399,85 @@ var meteors=[],explosions=[],scorches=[];
     ex.visible=false;scene.add(ex);explosions.push({m:ex,t:1,max:2.6});
     var sc=new THREE.Mesh(new THREE.CircleGeometry(1,24),
       new THREE.MeshBasicMaterial({color:0x1f130a,transparent:true,opacity:0,depthWrite:false}));
-    sc.rotation.x=-Math.PI/2;sc.position.y=.045;sc.renderOrder=2;sc.visible=false;scene.add(sc);
+    sc.rotation.x=-Math.PI/2;sc.position.y=.15;sc.renderOrder=2;sc.visible=false;scene.add(sc);
     scorches.push({m:sc,t:1,r:2});
   }
+  /* fogo que FICA na cratera depois do impacto: chamas por alguns segundos,
+     tamanho acompanhando o meteoro. Encostar é já era (ver zona de perigo). */
+  var flameGeo=new THREE.ConeGeometry(1,1,7);
+  var craterCols=[0xff6d00,0xff9500,0xffd23f,0xe63c00];
+  for(var cf=0;cf<10;cf++){
+    var cg=new THREE.Group();cg.visible=false;scene.add(cg);
+    var glowM=new THREE.MeshBasicMaterial({color:0xff5a00,transparent:true,opacity:.55,depthWrite:false});
+    var glow=new THREE.Mesh(new THREE.CircleGeometry(1,26),glowM);
+    glow.rotation.x=-Math.PI/2;glow.position.y=.165;glow.renderOrder=3;cg.add(glow);
+    var innerM=new THREE.MeshBasicMaterial({color:0xffd23f,transparent:true,opacity:.8,depthWrite:false});
+    var inner=new THREE.Mesh(new THREE.CircleGeometry(.62,22),innerM);
+    inner.rotation.x=-Math.PI/2;inner.position.y=.18;inner.renderOrder=3;cg.add(inner);
+    var ringM=new THREE.MeshBasicMaterial({color:0xff2a00,transparent:true,opacity:.95,depthWrite:false,side:THREE.DoubleSide});
+    var cring=new THREE.Mesh(new THREE.RingGeometry(.88,1,32),ringM);
+    cring.rotation.x=-Math.PI/2;cring.position.y=.195;cring.renderOrder=4;cg.add(cring);
+    var rock=new THREE.Mesh(new THREE.IcosahedronGeometry(.3,0),
+      new THREE.MeshLambertMaterial({color:0x2e1a0e,emissive:0xff4400,emissiveIntensity:.9}));
+    rock.position.y=.16;rock.castShadow=true;cg.add(rock);
+    var flames=[];
+    for(var fl=0;fl<10;fl++){
+      var fa=fl/10*Math.PI*2+Math.random()*.5,fd=fl===0?0:.34+Math.random()*.48;
+      var fm=new THREE.MeshBasicMaterial({color:craterCols[fl%4],transparent:true,opacity:.92,depthWrite:false});
+      var cone=new THREE.Mesh(flameGeo,fm);
+      var fh=(fl===0?1.45:.75+Math.random()*.65),fr2=fl===0?.34:.17+Math.random()*.13;
+      cone.position.set(Math.cos(fa)*fd,fh/2,Math.sin(fa)*fd);
+      cone.scale.set(fr2,fh,fr2);cg.add(cone);
+      flames.push({m:cone,mat:fm,h:fh,r:fr2,ph:Math.random()*6.28});}
+    craterFires.push({g:cg,flames:flames,glowM:glowM,innerM:innerM,ringM:ringM,
+      active:false,t:0,dur:4,x:0,z:0,r:2});}
 })();
-function meteorInterval(){ /* 200–250°: chuva jogável · 250°+: o bicho pega */
-  var base=S.temp<250?4.2-(S.temp-200)*.024:Math.max(.55,3-(S.temp-250)*.022);
+function spawnCraterFire(x,z,scale,dmgR){
+  var cf=null,oldest=null,oldK=-1;
+  for(var i=0;i<craterFires.length;i++){
+    if(!craterFires[i].active){cf=craterFires[i];break;}
+    var k=craterFires[i].t/craterFires[i].dur;
+    if(k>oldK){oldK=k;oldest=craterFires[i];}}
+  if(!cf)cf=oldest;
+  if(!cf)return null;
+  cf.x=x;cf.z=z;cf.t=0;
+  cf.r=dmgR*.78; /* cratera um pouco menor que o círculo de dano, mas cresce junto */
+  cf.dur=clamp(3.2+scale*1.1,3.6,6); /* alguns segundos de fogo */
+  cf.g.position.set(x,0,z);cf.g.scale.set(cf.r,1,cf.r);cf.g.visible=true;
+  cf.active=true;return cf;}
+function inCraterFire(){ /* encostou no fogo da cratera (pular por cima escapa) */
+  if(P.y>=.5)return null;
+  for(var i=0;i<craterFires.length;i++){var cf=craterFires[i];
+    if(cf.active&&cf.t>.55&&cf.t<cf.dur*.9&&
+       Math.hypot(P.x-cf.x,P.z-cf.z)<cf.r)return cf;}
+  return null;}
+function meteorInterval(){ /* 100–150°: um de vez em quando · depois aperta */
+  var base=S.temp<150?5.4-(S.temp-100)*.032
+    :S.temp<250?3.8-(S.temp-150)*.02
+    :Math.max(.55,1.8-(S.temp-250)*.014);
   return base*(.75+Math.random()*.5);}
+/* Tamanho do meteoro pela temperatura da cidade: nasce pequeno aos 100°,
+   cresce sem parar conforme esquenta e fica bem grande dos 250° pra cima,
+   com teto (2,45x) pra continuar desviável. Visual, círculo de telegrafia,
+   raio de dano, cratera, explosão e dano derivam todos desta escala. */
+function meteorScaleAt(temp){
+  var pts=[[100,.62],[150,.95],[200,1.32],[250,1.78],[320,2.25],[400,2.45]];
+  if(temp<=pts[0][0])return pts[0][1];
+  for(var i=1;i<pts.length;i++){
+    if(temp<=pts[i][0]){
+      var a=pts[i-1],b=pts[i];
+      return a[1]+(b[1]-a[1])*(temp-a[0])/(b[0]-a[0]);}}
+  return pts[pts.length-1][1]; /* teto: gigante, mas ainda dá pra sair do círculo */
+}
 function spawnMeteor(fx,fz){
   var m=null;
   for(var i=0;i<meteors.length;i++)if(!meteors[i].active){m=meteors[i];break;}
   if(!m)return null;
+  m.scale=meteorScaleAt(S.temp);
+  /* hitbox maior e justa: o anel no chão É o raio de dano (corpo do jogador
+     incluído) — cair do lado agora pega, mas quem sai do círculo escapa.
+     O raio cresce junto com a pedra: ~2,3 aos 100°, ~3,8 aos 250°, teto 4,7. */
+  m.dmgR=clamp(1.55+1.28*m.scale,2.3,4.7);
   var tx,tz,roll=Math.random();
   if(typeof fx==='number'){tx=fx;tz=fz;}
   else if(roll<.12){tx=TREE.x+(Math.random()-.5)*3;tz=TREE.z+(Math.random()-.5)*3;}
@@ -1255,12 +1488,16 @@ function spawnMeteor(fx,fz){
   else{tx=(Math.random()-.5)*18;tz=-22+Math.random()*47;}
   tx=clamp(tx,-9.6,9.6);tz=clamp(tz,-23,26);
   var pd=Math.hypot(tx-P.x,tz-P.z);
-  if(pd<1.8&&typeof fx!=='number'){var pa=Math.atan2(tz-P.z,tx-P.x)||0;
-    tx=clamp(P.x+Math.cos(pa)*1.9,-9.6,9.6);tz=clamp(P.z+Math.sin(pa)*1.9,-23,26);}
+  /* meteoro maior não nasce colado no centro do jogador: a distância mínima
+     acompanha o raio, senão o círculo gigante vira dano inevitável */
+  var minPd=Math.max(1.9,m.dmgR*.55);
+  if(pd<minPd&&typeof fx!=='number'){var pa=Math.atan2(tz-P.z,tx-P.x)||0;
+    tx=clamp(P.x+Math.cos(pa)*minPd,-9.6,9.6);tz=clamp(P.z+Math.sin(pa)*minPd,-23,26);}
   m.tx=tx;m.tz=tz;m.t=0;
-  m.scale=clamp(S.temp<250?.82+(S.temp-200)*.0022:.93+(S.temp-250)*.006,.82,2);
-  m.dmgR=Math.min(3.6,2.1*m.scale);
-  m.dur=clamp(S.temp<250?1.45-(S.temp-200)*.003:1.3-(S.temp-250)*.004,.72,1.45);
+  /* queda acelera com o calor, mas pedra maior avisa um tiquinho antes
+     (telegrafia proporcional ao tamanho do círculo que tem que sair) */
+  m.dur=clamp((S.temp<150?1.42-(S.temp-100)*.003:1.27-(S.temp-150)*.0025)
+    +(m.scale-.62)*.12,.68,1.5);
   var sa=Math.random()*Math.PI*2,sd=8+Math.random()*4;
   m.from.set(tx+Math.cos(sa)*sd,25+Math.random()*5,tz+Math.sin(sa)*sd);
   m.g.position.copy(m.from);m.g.scale.setScalar(m.scale);
@@ -1274,7 +1511,8 @@ function clearMeteors(){
   meteors.forEach(function(m){m.active=false;m.g.visible=false;m.marker.visible=false;});
   explosions.forEach(function(e){e.t=1;e.m.visible=false;});
   scorches.forEach(function(e){e.t=1;e.m.visible=false;});
-  camShake=0;
+  craterFires.forEach(function(cf){cf.active=false;cf.g.visible=false;});
+  craterPushT=0;camShake=0;
 }
 function meteorImpact(m){
   var tx=m.tx,tz=m.tz;
@@ -1283,33 +1521,47 @@ function meteorImpact(m){
   if(ex){ex.t=0;ex.max=m.dmgR*1.25;ex.m.position.set(tx,.7,tz);ex.m.visible=true;}
   var sc=null;
   scorches.forEach(function(e){if(e.t>=1&&!sc)sc=e;});
-  if(sc){sc.t=0;sc.r=m.dmgR*.92;sc.m.position.set(tx,.045,tz);
+  if(sc){sc.t=0;sc.r=m.dmgR*.92;sc.m.position.set(tx,.15,tz);
     sc.m.scale.set(sc.r,sc.r,1);sc.m.visible=true;}
-  fireP.burst(tx,.8,tz,42,3.6,4.6);
-  fireP.burst(tx,1.6,tz,20,1.8,3.2);
+  spawnCraterFire(tx,tz,m.scale,m.dmgR); /* o fogo fica na cratera por alguns segundos */
+  /* explosão, cratera (acima), fagulhas e tremida crescem com a pedra */
+  fireP.burst(tx,.8,tz,Math.round(26+22*m.scale),2.2+1.6*m.scale,3.4+1.4*m.scale);
+  fireP.burst(tx,1.6,tz,Math.round(12+10*m.scale),1.2+1.1*m.scale,2.4+1.1*m.scale);
   var pd=Math.hypot(P.x-tx,P.z-tz);
-  var vol=clamp(.24-pd*.013,.04,.24);
+  var vol=clamp((.17+.05*m.scale)-pd*.013,.04,.3);
   noise(.85,vol,520);tone(170,38,.75,'sawtooth',vol*.55);
-  camShake=Math.max(camShake,clamp(.65-pd*.045,0,.65));
+  camShake=Math.max(camShake,clamp((.42+.16*m.scale)-pd*.045,0,.85));
   if(S.mode!=='play')return;
-  if(pd<m.dmgR){
-    var dmg=Math.min(36,Math.round(clamp(30-14*(pd/m.dmgR),12,30)*Math.min(1.25,m.scale)));
-    hurtBy(dmg,pd<m.dmgR*.45?'METEORO NA CABEÇA! Jequié tá de brincadeira':
+  if(pd<m.dmgR&&!blastBlocked(tx,tz,P.x,P.z)){
+    /* dano por distância E por tamanho: pancada no centro, raspão na borda;
+       meteoro gigante machuca bem mais que o pedregulho dos 100° */
+    var dmg=Math.round((7+21*Math.pow(1-pd/m.dmgR,1.2))*clamp(.72+.38*m.scale,.95,1.65));
+    hurtBy(dmg,pd<m.dmgR*.4?'METEORO NA CABEÇA! Jequié tá de brincadeira':
+      pd>m.dmgR*.78?'O meteoro raspou em você! Sai do círculo!':
       'A explosão do meteoro te pegou!');
     var ka=Math.atan2(P.z-tz,P.x-tx)||0;
-    for(var k=0;k<5;k++)tryMove(Math.cos(ka)*.34,Math.sin(ka)*.34);
+    var kb=Math.round(3+2.4*m.scale); /* empurrão proporcional ao impacto */
+    for(var k=0;k<kb;k++)tryMove(Math.cos(ka)*.34,Math.sin(ka)*.34);
     if(S.heat>=100){gameOver();return;}
   }else if(pd<m.dmgR+1.7){
     toast('Por pouco! Desviou do meteoro');tone(700,1100,.16,'triangle',.09);
   }
-  if(Math.hypot(TREE.x-tx,TREE.z-tz)<3.6&&S.treeBurn<=0){
-    if(S.treeSafe>0)toast('O meteoro bateu e a mangueira resistiu!');
-    else{S.treeBurn=6;toast('A mangueira pegou fogo! Apaga ela com USAR!',true);
-      tone(220,70,.6,'sawtooth',.1);}
-  }else if(Math.hypot(POOL.x-tx,POOL.z-tz)<2.7){
-    toast('Meteoro na piscina! Virou sauna de uma vez',true);
+  var treeDist=Math.hypot(TREE.x-tx,TREE.z-tz);
+  if(!S.treeDead&&treeDist<2.2+m.dmgR*.38){
+    if(S.treeSafe>0){damageTree(4);toast('O meteoro bateu e a mangueira resistiu!');}
+    else{damageTree(11+8*m.scale);
+      if(!S.treeDead&&S.treeBurn<=0){S.treeBurn=6;
+        toast('A mangueira tá pegando fogo! Cuida dela — apaga com USAR!',true);
+        tone(220,70,.6,'sawtooth',.1);}}
+  }else if(!S.treeDead&&treeDist<m.dmgR+2.6){
+    damageTree(5+4*m.scale); /* raspão do meteoro chamuscou a copa */
+  }
+  if(Math.hypot(POOL.x-tx,POOL.z-tz)<1.6+m.dmgR*.3){
+    S.poolFire=7; /* piscina pegando fogo: ficar nela agora ESQUENTA */
+    toast('Meteoro na piscina! Ela tá PEGANDO FOGO — sai daí!',true);
+    fireP.burst(POOL.x,1.4,POOL.z,40,2.6,3.6);
     sparks.burst(POOL.x,1.4,POOL.z,34,2.4,3.4);
-  }else if(Math.hypot(FAN.x-tx,FAN.z-tz)<2.2&&S.fanOn&&!S.fanFire){
+  }else if(Math.hypot(FAN.x-tx,FAN.z-tz)<1.35+m.dmgR*.25&&S.fanOn&&!S.fanFire){
     setFanFire(true);
   }
 }
@@ -1326,8 +1578,9 @@ function updateMeteors(dt){
     m.ring.material.opacity=pulse;
     var ss=Math.max(.1,1-k);
     m.shrink.scale.set(ss,ss,1);
-    if(Math.random()<.9)
-      fireP.burst(m.g.position.x,m.g.position.y,m.g.position.z,2,.7,1.1);
+    if(Math.random()<.9) /* rastro de fogo proporcional à pedra */
+      fireP.burst(m.g.position.x,m.g.position.y,m.g.position.z,
+        Math.round(1+m.scale),.45+.45*m.scale,.8+.5*m.scale);
     if(m.t>=1){m.active=false;m.g.visible=false;m.marker.visible=false;meteorImpact(m);}
   });
   explosions.forEach(function(e){
@@ -1344,13 +1597,164 @@ function updateMeteors(dt){
       fireP.burst(e.m.position.x+(Math.random()-.5)*e.r*1.4,.35,
         e.m.position.z+(Math.random()-.5)*e.r*1.4,1,.4,1.4);
     if(e.t>=1)e.m.visible=false;});
+  /* fogo da cratera: nasce, tremula e apaga no fim */
+  if(craterPushT>0)craterPushT-=dt;
+  craterFires.forEach(function(cf){
+    if(!cf.active)return;
+    cf.t+=dt;
+    if(cf.t>=cf.dur){cf.active=false;cf.g.visible=false;return;}
+    var k=cf.t/cf.dur;
+    var grow=Math.min(1,cf.t/.3);
+    var fade=k<.7?1:Math.max(0,1-(k-.7)/.3);
+    cf.glowM.opacity=.55*grow*fade;
+    cf.innerM.opacity=.8*grow*fade;
+    cf.ringM.opacity=.95*grow*fade;
+    cf.flames.forEach(function(f){
+      var fh=f.h*grow*(.35+.65*fade)*(.82+Math.abs(Math.sin(now*12+f.ph))*.38);
+      f.m.scale.set(f.r,fh,f.r);f.m.position.y=fh/2;
+      f.mat.opacity=.92*grow*fade;});
+    if(Math.random()<dt*11){var ba=Math.random()*Math.PI*2,bd=Math.random()*cf.r*.75;
+      fireP.burst(cf.x+Math.cos(ba)*bd,.35,cf.z+Math.sin(ba)*bd,2,.5,2.1);}
+    if(k>.72&&Math.random()<dt*4)
+      smokeP.burst(cf.x+(Math.random()-.5)*cf.r,.8,cf.z+(Math.random()-.5)*cf.r,1,.4,1.1);});
 }
 
-/* ================= O DIABINHO (a partir de 250°) =================
+/* ================= CHÃO DE LAVA (a partir de 110°) =================
+   Manchas de lava surgem em pontos aleatórios perto do jogador, em ciclo
+   sem fim enquanto estiver >=110°: telegrafia vermelha no chão (aviso),
+   lava ativa por alguns segundos, esfria virando crosta e some — e outra
+   nasce em outro ponto. Sem zona segura: só a telegrafia vermelha avisa
+   onde vai queimar (a lava nunca nasce sobre os refrescos). */
+var lavaTex=canvasTex(256,256,function(g,w,h){
+  g.fillStyle='#300f04';g.fillRect(0,0,w,h);
+  for(var i=0;i<46;i++){var x=Math.random()*w,y=Math.random()*h,r=14+Math.random()*44;
+    var gr=g.createRadialGradient(x,y,2,x,y,r);
+    gr.addColorStop(0,'rgba(255,214,64,.95)');gr.addColorStop(.45,'rgba(255,106,0,.9)');
+    gr.addColorStop(1,'rgba(190,30,0,0)');g.fillStyle=gr;
+    g.beginPath();g.arc(x,y,r,0,7);g.fill();}
+  g.strokeStyle='rgba(20,6,2,.75)';g.lineWidth=5;
+  for(var j=0;j<12;j++){g.beginPath();var cx=Math.random()*w,cy=Math.random()*h;g.moveTo(cx,cy);
+    for(var k=0;k<4;k++){cx+=(Math.random()-.5)*90;cy+=(Math.random()-.5)*90;g.lineTo(cx,cy);}g.stroke();}
+},1,1);
+var lavaPatches=[],lavaSpawnIn=0,lavaPushT=0,lavaToastT=0;
+/* refrescos que a lava não pode cobrir (distância mínima do centro) */
+var LAVA_KEEPOUT=[{p:POOL,d:4.7},{p:SHOWER,d:4.3},{p:FAN,d:4.1},{p:TREE,d:5.3},
+  {p:ACZONE,d:4.9},{p:UMB,d:4.1},{p:HAMMOCK,d:4.1},{p:WATER,d:3.5},
+  {p:FAN2,d:3.7},{p:MARKET,d:4.5},{p:POP,d:3.5}];
+(function buildGroundLava(){
+  function disc(r,color,op,y,ro,map){
+    var m=new THREE.Mesh(new THREE.CircleGeometry(r,30),
+      new THREE.MeshBasicMaterial({color:color,map:map||null,transparent:true,
+        opacity:op,depthWrite:false}));
+    m.rotation.x=-Math.PI/2;m.position.y=y;m.renderOrder=ro;return m;}
+  function ring(r1,r2,color,op,y,ro){
+    var m=new THREE.Mesh(new THREE.RingGeometry(r1,r2,36),
+      new THREE.MeshBasicMaterial({color:color,transparent:true,opacity:op,
+        depthWrite:false,side:THREE.DoubleSide}));
+    m.rotation.x=-Math.PI/2;m.position.y=y;m.renderOrder=ro;return m;}
+  for(var i=0;i<7;i++){
+    var g=new THREE.Group();g.visible=false;scene.add(g);
+    var warnDisc=disc(1,0xff3d00,.22,.165,3);g.add(warnDisc);
+    var warnRing=ring(.86,1,0xff2a00,.95,.185,4);g.add(warnRing);
+    var warnRing2=ring(.52,.6,0xffd23f,.9,.18,4);g.add(warnRing2);
+    var lavaDisc=disc(1,0xffffff,1,.17,3,lavaTex);g.add(lavaDisc);
+    var lavaEdge=ring(.93,1.03,0x240d04,.9,.19,4);g.add(lavaEdge);
+    lavaPatches.push({g:g,warnDisc:warnDisc,warnRing:warnRing,warnRing2:warnRing2,
+      lavaDisc:lavaDisc,lavaEdge:lavaEdge,phase:'off',t:0,x:0,z:0,r:2});}
+})();
+function lavaSpotOk(x,z,r){
+  if(x<-10.2||x>10.2||z<-23.8||z>25.8)return false;
+  if(collides(x,z))return false;
+  var pts=[[r*.72,0],[-r*.72,0],[0,r*.72],[0,-r*.72]];
+  for(var i=0;i<pts.length;i++)if(collides(x+pts[i][0],z+pts[i][1]))return false;
+  for(var k=0;k<LAVA_KEEPOUT.length;k++){var e=LAVA_KEEPOUT[k];
+    if(Math.hypot(x-e.p.x,z-e.p.z)<e.d+Math.max(0,r-2)*.8)return false; /* mancha maior, mesmo respiro pros refrescos */}
+  for(var a=0;a<lavaPatches.length;a++){var lp=lavaPatches[a];
+    if(lp.phase!=='off'&&Math.hypot(x-lp.x,z-lp.z)<r+lp.r+.7)return false;}
+  return true;}
+function findLavaSpot(r){
+  for(var i=0;i<28;i++){
+    var a=Math.random()*Math.PI*2;
+    var d=4.2+Math.random()*8.6;
+    var x=clamp(P.x+Math.cos(a)*d,-10.2,10.2),z=clamp(P.z+Math.sin(a)*d,-23.8,25.8);
+    if(Math.hypot(x-P.x,z-P.z)<r+.8)continue; /* não nasce em cima do jogador */
+    if(lavaSpotOk(x,z,r))return {x:x,z:z};}
+  return null;}
+function spawnGroundLavaAt(x,z,r){
+  var lp=null;
+  for(var i=0;i<lavaPatches.length;i++)if(lavaPatches[i].phase==='off'){lp=lavaPatches[i];break;}
+  if(!lp)return null;
+  lp.x=x;lp.z=z;lp.r=r||2.7;lp.phase='warn';
+  lp.t=clamp(2.3-(S.temp-110)*.0022,1.55,2.3); /* aviso antes de virar lava */
+  lp.g.position.set(x,0,z);lp.g.scale.set(lp.r,1,lp.r);lp.g.visible=true;
+  lp.warnDisc.visible=lp.warnRing.visible=lp.warnRing2.visible=true;
+  lp.lavaDisc.visible=lp.lavaEdge.visible=false;
+  lp.lavaDisc.material.opacity=1;lp.lavaDisc.material.color.set(0xffffff);
+  lp.lavaEdge.material.opacity=.9;
+  return lp;}
+function clearGroundLava(){
+  lavaPatches.forEach(function(lp){lp.phase='off';lp.g.visible=false;});
+  lavaSpawnIn=0;lavaPushT=0;}
+function inGroundLava(){
+  if(P.y>=.45)return null; /* pulando por cima não queima */
+  for(var i=0;i<lavaPatches.length;i++){var lp=lavaPatches[i];
+    if(lp.phase==='lava'&&Math.hypot(P.x-lp.x,P.z-lp.z)<lp.r)return lp;}
+  return null;}
+function updateGroundLava(dt,t){
+  if(S.paused||S.mode!=='play')return;
+  if(lavaPushT>0)lavaPushT-=dt;
+  if(lavaToastT>0)lavaToastT-=dt;
+  if(S.temp<110){
+    if(lavaPatches.some(function(lp){return lp.phase!=='off';}))clearGroundLava();
+    return;}
+  /* quantas manchas ao mesmo tempo: aperta com o calor, sem cobrir o mapa */
+  var target=S.temp<150?3:S.temp<220?4:S.temp<320?5:6;
+  var alive=lavaPatches.filter(function(lp){return lp.phase!=='off';}).length;
+  lavaSpawnIn-=dt;
+  if(alive<target&&lavaSpawnIn<=0){
+    lavaSpawnIn=.9; /* nasce uma de cada vez, escalonado */
+    var r=2.3+Math.random()*.9+clamp((S.temp-110)/420,0,.45); /* manchas maiores (telegrafia escala junto) */
+    var spot=findLavaSpot(r);
+    if(spot)spawnGroundLavaAt(spot.x,spot.z,r);}
+  lavaPatches.forEach(function(lp,idx){
+    if(lp.phase==='off')return;
+    lp.t-=dt;
+    if(lp.phase==='warn'){
+      var pulse=.55+Math.abs(Math.sin(t*9+idx))*.45; /* telegrafia piscando */
+      lp.warnDisc.material.opacity=.16+.22*pulse;
+      lp.warnRing.material.opacity=pulse;
+      lp.warnRing2.material.opacity=.45+.5*pulse;
+      var ws=1+Math.sin(t*9+idx)*.03;
+      lp.warnRing.scale.set(ws,ws,1);
+      if(Math.random()<dt*3)
+        fireP.burst(lp.x+(Math.random()-.5)*lp.r,.25,lp.z+(Math.random()-.5)*lp.r,1,.4,1.3);
+      if(lp.t<=0){lp.phase='lava';
+        lp.t=4.6+Math.random()*1.8+clamp((S.temp-110)/300,0,.9);
+        lp.warnDisc.visible=lp.warnRing.visible=lp.warnRing2.visible=false;
+        lp.lavaDisc.visible=lp.lavaEdge.visible=true;
+        fireP.burst(lp.x,.4,lp.z,26,2.6,3.4);
+        bubbleP.burst(lp.x,.3,lp.z,14,1.8,2.2);
+        if(Math.hypot(P.x-lp.x,P.z-lp.z)<15){noise(.5,.14,420);tone(140,55,.5,'sawtooth',.07);}}}
+    else if(lp.phase==='lava'){
+      lp.lavaDisc.rotation.z+=dt*.12; /* lava girando devagar */
+      var glow=.92+Math.sin(t*5+idx*1.7)*.08;
+      lp.lavaDisc.material.color.setRGB(glow,glow,glow);
+      if(Math.random()<dt*7){var ba=Math.random()*Math.PI*2,bd=Math.random()*lp.r*.8;
+        fireP.burst(lp.x+Math.cos(ba)*bd,.3,lp.z+Math.sin(ba)*bd,2,.5,1.9);}
+      if(lp.t<=0){lp.phase='cool';lp.t=1.7;}}
+    else if(lp.phase==='cool'){ /* esfria, vira crosta escura e some */
+      var k=Math.max(0,lp.t/1.7);
+      lp.lavaDisc.material.opacity=k;
+      lp.lavaDisc.material.color.setRGB(.32*k+.1,.24*k+.08,.2*k+.07);
+      lp.lavaEdge.material.opacity=.9*k;
+      if(lp.t<=0){lp.phase='off';lp.g.visible=false;}}});
+}
+
+/* ================= O DIABINHO (a partir de 150°) =================
    Surge voando, fica rondando na frente do jogador e joga bolas de fogo.
    Justo, mas difícil: ele telegrafa o arremesso (levanta o tridente, a bola
    cresce na mão e um anel marca onde ela vai cair) — dá pra desviar andando
-   ou pulando. Quanto mais passa de 250°, mais rápido ele joga. */
+   ou pulando. Começa devagar aos 150° e acelera conforme a temperatura sobe. */
 var D={active:false,state:'off',t:0,throwIn:2,windupDur:.65,invuln:0,pending:0,
   x:0,y:3,z:0,side:0,aimX:0,aimZ:0,pvx:0,pvz:0,lastX:0,lastZ:0,missToastAt:-9,hits:0,throws:0};
 var devilG=new THREE.Group();devilG.visible=false;scene.add(devilG);
@@ -1453,10 +1857,10 @@ var devilShadow=blob(0,0,.62,.3);devilShadow.visible=false;
 /* anel que marca onde a bola vai cair (o aviso pra desviar) */
 var devilMark=new THREE.Group();devilMark.visible=false;scene.add(devilMark);
 (function(){
-  var disc=new THREE.Mesh(new THREE.CircleGeometry(1.15,28),
+  var disc=new THREE.Mesh(new THREE.CircleGeometry(1.45,28),
     new THREE.MeshBasicMaterial({color:0xff3d00,transparent:true,opacity:.18,depthWrite:false}));
   disc.rotation.x=-Math.PI/2;disc.position.y=.06;disc.renderOrder=3;devilMark.add(disc);
-  var ring=new THREE.Mesh(new THREE.RingGeometry(1.02,1.15,32),
+  var ring=new THREE.Mesh(new THREE.RingGeometry(1.32,1.45,32),
     new THREE.MeshBasicMaterial({color:0xff2a00,transparent:true,opacity:.95,depthWrite:false,side:THREE.DoubleSide}));
   ring.rotation.x=-Math.PI/2;ring.position.y=.075;ring.renderOrder=4;devilMark.add(ring);
   devilParts.markRing=ring;})();
@@ -1482,7 +1886,7 @@ var fireballs=[];
     fireballs.push({g:g,active:false,t:0,dur:.8,arc:1.4,
       from:new THREE.Vector3(),to:new THREE.Vector3()});}
 })();
-function devilOver(){return Math.max(0,S.temp-250);}
+function devilOver(){return Math.max(0,S.temp-150);}
 function devilLaugh(){ /* risadinha do diabinho: ha-ha-ha */
   [660,880,660,990].forEach(function(f,i){
     setTimeout(function(){tone(f,f*.72,.13,'square',.055);},i*115);});}
@@ -1518,19 +1922,24 @@ function fireballImpact(b,direct){
   b.active=false;b.g.visible=false;
   var x=b.g.position.x,z=b.g.position.z;
   var ex=null;explosions.forEach(function(e){if(e.t>=1&&!ex)ex=e;});
-  if(ex){ex.t=0;ex.max=1.45;ex.m.position.set(x,.65,z);ex.m.visible=true;}
+  if(ex){ex.t=0;ex.max=1.75;ex.m.position.set(x,.65,z);ex.m.visible=true;}
   var sc=null;scorches.forEach(function(e){if(e.t>=1&&!sc)sc=e;});
-  if(sc&&!direct){sc.t=0;sc.r=1.05;sc.m.position.set(x,.045,z);
+  if(sc&&!direct){sc.t=0;sc.r=1.3;sc.m.position.set(x,.045,z);
     sc.m.scale.set(sc.r,sc.r,1);sc.m.visible=true;}
   fireP.burst(x,.8,z,30,2.6,3.4);
   var pd=Math.hypot(P.x-x,P.z-z);
   noise(.55,clamp(.2-pd*.02,.05,.2),620);tone(200,50,.5,'sawtooth',.08);
   camShake=Math.max(camShake,clamp(.4-pd*.05,0,.4));
   if(S.mode!=='play')return;
-  var splash=!direct&&pd<1.18&&P.y<.95; /* pular alto escapa da explosão no chão */
+  if(!S.treeDead&&Math.hypot(TREE.x-x,TREE.z-z)<2.7){
+    damageTree(8); /* bola de fogo na mangueira: ela sofre junto */
+    fireP.burst(TREE.x,4.8,TREE.z,16,2.4,2.2);}
+  /* raio de explosão = anel telegrafado (1,45); prop baixo não barra o dano.
+     Pular alto ainda escapa da explosão no chão. */
+  var splash=!direct&&pd<1.45&&P.y<.95&&!blastBlocked(x,z,P.x,P.z);
   if((direct||splash)&&D.invuln<=0){
     D.invuln=.9;D.hits++;
-    var dmg=Math.round(9+clamp(devilOver()/25,0,6));
+    var dmg=Math.round((9+clamp(devilOver()/25,0,6))*(direct?1:pd<.7?1:pd<1.1?.75:.55));
     hurtBy(dmg,direct?'BOLA DE FOGO NA CARA! O diabinho tá rindo de você':
       'A bola de fogo explodiu nos teus pés!');
     devilLaugh();
@@ -1562,12 +1971,12 @@ function updateDevil(dt,t){
     b.g.rotation.z+=dt*9;
     if(Math.random()<.92)fireP.burst(px,py,pz,2,.55,.7);
     var pd3=Math.hypot(P.x-px,(P.y+1.25)-py,P.z-pz);
-    if(S.mode==='play'&&pd3<.88){fireballImpact(b,true);return;}
+    if(S.mode==='play'&&pd3<1){fireballImpact(b,true);return;}
     if(b.t>=1)fireballImpact(b,false);});
   if(S.mode==='menu'||S.mode==='create'||S.mode==='over'){
     if(D.active)clearDevil();return;}
   if(!D.active){
-    if(S.mode==='play'&&S.temp>=250)spawnDevil();
+    if(S.mode==='play'&&S.temp>=150)spawnDevil();
     else return;}
   var over=devilOver();
   D.t+=dt;
@@ -1636,7 +2045,7 @@ function updateDevil(dt,t){
     D.aimZ=clamp(P.z+D.pvz*lead,-24.6,26.6);
     devilMark.position.set(D.aimX,0,D.aimZ);
     devilParts.markRing.material.opacity=.65+Math.abs(Math.sin(t*13))*.35;
-    var ms=1.25-wk*.25;devilMark.scale.set(ms,1,ms);
+    var ms=1.16-wk*.16;devilMark.scale.set(ms,1,ms); /* termina em 1,0 = raio real */
     if(D.t>=D.windupDur){
       devilParts.handBall.visible=false;devilMark.visible=false;
       throwFireball();
@@ -1679,6 +2088,11 @@ function coolFactor(){ /* quanto mais quente, mais rápido as coisas recarregam:
   var x=clamp((S.temp-40)/210,0,1);
   return 1-.66*(x*x*(3-2*x));}
 function setCool(id,base){S.cool[id]=base*coolFactor();}
+function zoneFreshness(stay){ /* refresco parado cansa: forte no começo,
+    estagna depois de ~10s no mesmo lugar; sair/trocar restaura (fadiga cai) */
+  if(stay<=2.5)return 1;
+  var x=clamp((stay-2.5)/7.5,0,1);
+  return 1-x*x*(3-2*x);}
 function efficacy(){return clamp(1-(S.temp-40)/330,.3,1);} /* refresco resolve menos no calor extremo (200°:~52% · 250°:~36%) */
 function betray(threshold,scale,maxP){ /* chance do refresco virar contra: contida até 250°, solta depois */
   if(S.temp<=threshold)return false;
@@ -1692,10 +2106,14 @@ function actLabel(a){
     :(S.temp>55?'Ligar ventilador?':'Ligar o ventilador');
   if(a.id==='shower')return S.showerOn?(S.lava?'Fechar — É LAVA!':'Fechar o chuveiro')
     :(S.wave>0&&S.level>=2&&S.temp>58?'Abrir chuveiro?':'Banho gelado');
+  if(a.id==='tree'&&S.treeDead)return 'A mangueira já era…';
   if(a.id==='tree'&&S.treeBurn>0)return 'Apagar o fogo!';
   if(S.cool[a.id]>0)return 'Recarregando… '+Math.ceil(S.cool[a.id])+'s';
-  if(a.id==='tree')return S.threat?'Proteger a mangueira!':'Abraçar a mangueira';
-  if(a.id==='pool'&&S.poolSoup)return 'Mergulhar na sopa morna';
+  if(a.id==='tree')return S.threat?'Protege a mangueira!':
+    S.treeHP<55?'Regar a mangueira!':S.treeHP<92?'Cuidar da mangueira':'Abraçar a mangueira';
+  if(a.id==='pool'&&S.poolFire>0)return 'Piscina em chamas! Não entra!';
+  if(a.id==='pool'&&S.poolHot>0)return 'Piscina traíra! Tá quente';
+  if(a.id==='pool'&&S.poolSoup)return 'Mergulhar na sopa quente?';
   return a.label;}
 
 var toastEl=document.getElementById('toast'),toastT=0,toastQueue=[],toastGap=0;
@@ -1728,15 +2146,15 @@ function useAction(){
   var a=nearestAct();if(!a){tone(200,140,.12,'square',.05);return;}
   audio();
   if(a.id==='water'){if(S.cool.water>0)return;setCool('water',8);S.goles=3;waterLabel();
-    if(betray(74,90,.6)){hurtBy(7,'A água da caixa FERVOU! Garrafinha cheia de chá quente');}
+    if(betray(74,90,.6)){hurtBy(7,'A água da caixa FERVEU! Garrafinha cheia de chá quente');}
     else{coolBy(28,'Água gelada e garrafinha cheia!');sparks.burst(P.x,2,P.z,26,1.6,2.2);
       tone(700,180,.45,'sine',.16);setTimeout(function(){tone(500,150,.35,'sine',.12);},160);}}
   else if(a.id==='fan'){S.fanOn=!S.fanOn;S.fanTimer=0;
     if(S.fanOn&&S.temp>58&&Math.random()<fanFireChance()){setFanFire(true);}
     else{S.fanFire=false;fanVisuals();tone(S.fanOn?300:500,S.fanOn?900:200,.3,'triangle',.12);
-      toast(S.fanOn?'Ventilador turbo ligado! Fique no vento':'Ventilador desligado');}}
+      toast(S.fanOn?'Ventilador turbo ligado! Fica no vento':'Ventilador desligado');}}
   else if(a.id==='shower'){S.showerOn=!S.showerOn;drops.visible=S.showerOn;updateLava(true);
-    if(S.showerOn&&!S.lava){noise(.8,.18,2600);toast('Banho gelado! Fique embaixo do chuveiro');}
+    if(S.showerOn&&!S.lava){noise(.8,.18,2600);toast('Banho gelado! Fica embaixo do chuveiro');}
     else if(!S.showerOn)toast('Chuveiro fechado');}
   else if(a.id==='pop'){if(S.cool.pop>0)return;setCool('pop',12);
     if(betray(68,80,.65)){coolBy(4,'O picolé derreteu na mão antes da primeira lambida');tone(600,300,.3,'sine',.1);}
@@ -1745,7 +2163,11 @@ function useAction(){
     if(betray(82,90,.55)){coolBy(8,'Água de coco morna… o coco tava no sol');}
     else{coolBy(20,'Água de coco geladinha!');sparks.burst(P.x,2,P.z,22,1.4,2);tone(600,220,.4,'sine',.15);}}
   else if(a.id==='pool'){if(S.cool.pool>0)return;setCool('pool',10);
-    if(S.poolSoup){coolBy(5,'Splash na sopa de piscina');}
+    if(S.poolFire>0){hurtBy(10,'Você mergulhou na piscina EM CHAMAS?!');fireP.burst(P.x,1.6,P.z,30,2.2,3);}
+    else if(S.poolSoup){hurtBy(6,'Splash na sopa de piscina: isso esquenta, não refresca!');}
+    else if(S.poolHot>0){hurtBy(6,'A piscina tá traíra e quente! Sai daí');}
+    else if(betray(62,80,.4)){S.poolHot=5; /* traiu do nada, antes mesmo de virar sopa */
+      hurtBy(6,'A piscina te traiu! A água esquentou do nada');fireP.burst(P.x,1.4,P.z,18,1.8,2.2);}
     else{coolBy(14,'Mergulho de respeito!');}
     sparks.burst(P.x,1.4,P.z,34,2.4,2.8);noise(.6,.16,1800);}
   else if(a.id==='hose'){if(S.cool.hose>0)return;setCool('hose',11);
@@ -1771,13 +2193,21 @@ function useAction(){
     coolBy(12,'Ar do mercado no talo! Gelado até a alma');
     sparks.burst(P.x,2,P.z,30,1.8,2);tone(520,1040,.35,'triangle',.13);
     setTimeout(function(){if(S.mode==='play')toast('O segurança já tá te olhando torto…');},9000);}
-  else if(a.id==='tree'){if(S.cool.tree>0&&S.treeBurn<=0)return;setCool('tree',15);
-    if(S.treeBurn>0){S.treeBurn=0;restoreTree();S.treeSafe=30;
+  else if(a.id==='tree'){
+    if(S.treeDead){toast('A mangueira já era… só restou o tronco queimado',true);
+      tone(220,140,.3,'triangle',.08);return;}
+    if(S.cool.tree>0&&S.treeBurn<=0)return;setCool('tree',15);
+    if(S.treeBurn>0){S.treeBurn=0;restoreTree();S.treeSafe=30;healTree(38);
       coolBy(14,'Você apagou a mangueira! Salvou a última sombra');
       sparks.burst(TREE.x,5,TREE.z,40,3.4,2.2);noise(.7,.16,2200);
       tone(523,880,.3,'triangle',.14);}
-    else if(S.threat){S.treeSafe=30;coolBy(20,'Você protegeu a mangueira! A rua respira');
+    else if(S.threat){S.treeSafe=30;healTree(26);
+      coolBy(20,'Você protegeu a mangueira! A rua respira');
       tone(523,784,.25,'triangle',.15);sparks.burst(TREE.x,4.5,TREE.z,30,3,1.5);}
+    else if(S.treeHP<92){healTree(36);
+      coolBy(7,'Você regou a mangueira! Ela agradece com sombra');
+      sparks.burst(TREE.x,4.6,TREE.z,36,3.2,1.6);noise(.6,.14,2000);
+      tone(523,784,.25,'triangle',.12);}
     else{coolBy(8,'Abraço na última sombra! Jequié precisa de árvores!');
       tone(440,660,.25,'triangle',.12);}}
 }
@@ -1805,6 +2235,10 @@ function updateLava(force){
 
 /* ================= entrada ================= */
 var joyVec={x:0,y:0},keys={},camYaw=Math.PI+.35,camPitch=.28;
+/* sensibilidade da câmera: padrão 1,4x (a antiga era lenta); salva no aparelho */
+var SENS_DEFAULT=1.4,SENS_KEY='jequie40-cam-sens',camSens=SENS_DEFAULT;
+try{var savedSens=parseFloat(localStorage.getItem(SENS_KEY));
+  if(isFinite(savedSens))camSens=clamp(Math.round(savedSens*10)/10,.5,3);}catch(e){}
 var joy=document.getElementById('joy'),knob=document.getElementById('knob'),joyId=null;
 function joyMove(e){var r=joy.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
   var dx=e.clientX-cx,dy=e.clientY-cy,len=Math.hypot(dx,dy),max=r.width/2-8;
@@ -1819,7 +2253,8 @@ joy.addEventListener('pointerup',joyEnd);joy.addEventListener('pointercancel',jo
 var dragId=null,dragX=0,dragY=0;
 renderer.domElement.addEventListener('pointerdown',function(e){dragId=e.pointerId;dragX=e.clientX;dragY=e.clientY;});
 addEventListener('pointermove',function(e){if(e.pointerId!==dragId)return;
-  camYaw-=(e.clientX-dragX)*.006;camPitch=clamp(camPitch+(e.clientY-dragY)*.004,.12,.85);
+  camYaw-=(e.clientX-dragX)*.006*camSens;
+  camPitch=clamp(camPitch+(e.clientY-dragY)*.004*camSens,.12,.85);
   dragX=e.clientX;dragY=e.clientY;});
 addEventListener('pointerup',function(e){if(e.pointerId===dragId)dragId=null;});
 
@@ -1828,6 +2263,8 @@ addEventListener('keydown',function(e){var k=e.key.toLowerCase();keys[k]=true;
     creatorVel=0;
     creatorTarget=(creatorTarget===null?creatorYaw:creatorTarget)+(k==='arrowright'?.6:-.6);
     e.preventDefault();return;}
+  if((k==='escape'||k==='p')&&S.mode==='play'&&!e.repeat){
+    if(S.paused)closePause();else openPause();e.preventDefault();return;}
   if(k===' '){jump();e.preventDefault();}
   if(k==='e'){useAction();e.preventDefault();}
   if(!e.repeat&&S.mode==='play'&&!S.paused&&('wasd'.indexOf(k)>=0||k.indexOf('arrow')===0)){
@@ -1848,14 +2285,64 @@ function drinkGole(){
   if(S.goles<=0){toast('Garrafinha vazia! Enche na caixa térmica');tone(220,160,.15,'square',.06);return;}
   if(S.cool.gole>0)return;
   S.goles--;setCool('gole',2.5);waterLabel();
-  if(betray(74,90,.6)){hurtBy(6,'A água da garrafinha FERVOU no bolso!');}
+  if(betray(74,90,.6)){hurtBy(6,'A água da garrafinha FERVEU no bolso!');}
   else{coolBy(15,'Gole da garrafinha!');sparks.burst(P.x,2,P.z,20,1.3,2);tone(650,200,.4,'sine',.15);}}
 btnWater.addEventListener('pointerdown',function(e){e.preventDefault();drinkGole();});
 btnUse.addEventListener('pointerdown',function(e){e.preventDefault();useAction();});
 btnJump.addEventListener('pointerdown',function(e){e.preventDefault();jump();});
-document.getElementById('pauseBtn').addEventListener('click',function(){
-  if(S.mode!=='play')return;S.paused=!S.paused;this.textContent=S.paused?'▶':'❚❚';
-  if(S.paused)toast('Pausado — respira na sombra');});
+/* ===== pause: abre direto na aba de Configurações ===== */
+var pauseBtn=document.getElementById('pauseBtn'),
+    pauseOverlay=document.getElementById('pauseOverlay'),
+    sensSlider=document.getElementById('sensSlider'),
+    sensValue=document.getElementById('sensValue'),
+    sensDesc=document.getElementById('sensDesc');
+function sensLabel(v){return v.toFixed(1).replace('.',',')+'x';}
+function setCamSens(v,save){
+  camSens=clamp(Math.round(v*10)/10,.5,3);
+  sensSlider.value=camSens;
+  sensValue.textContent=sensLabel(camSens);
+  sensDesc.textContent=camSens<=.9?'Lenta e precisa, pra mirar com calma.':
+    camSens<=1.6?'Equilibrada — um pouquinho mais rápida que antes.':
+    camSens<=2.4?'Rápida, pra virar sem arrastar a tela toda.':
+    'Turbo! Um arrastãozinho e já deu a volta.';
+  document.querySelectorAll('#sensPresets .chipBtn').forEach(function(b){
+    b.classList.toggle('sel',Math.abs(parseFloat(b.dataset.sens)-camSens)<.001);});
+  if(save){try{localStorage.setItem(SENS_KEY,String(camSens));}catch(e){}}
+}
+function showPauseTab(settings){
+  document.getElementById('tabSettings').classList.toggle('sel',settings);
+  document.getElementById('tabPause').classList.toggle('sel',!settings);
+  document.getElementById('tabSettings').setAttribute('aria-selected',settings?'true':'false');
+  document.getElementById('tabPause').setAttribute('aria-selected',settings?'false':'true');
+  document.getElementById('paneSettings').classList.toggle('sel',settings);
+  document.getElementById('panePause').classList.toggle('sel',!settings);
+}
+function openPause(){
+  if(S.mode!=='play')return;
+  S.paused=true;dragId=null;joyId=null;joyVec.x=joyVec.y=0;
+  knob.style.transform='translate(-50%,-50%)';
+  pauseBtn.textContent='▶';pauseBtn.setAttribute('aria-label','Continuar');
+  setCamSens(camSens,false);showPauseTab(true);
+  pauseOverlay.style.display='flex';
+}
+function closePause(){
+  S.paused=false;pauseOverlay.style.display='none';
+  pauseBtn.textContent='❚❚';pauseBtn.setAttribute('aria-label','Pausar');
+}
+pauseBtn.addEventListener('click',function(){
+  if(S.mode!=='play')return;
+  if(S.paused)closePause();else openPause();});
+document.getElementById('tabSettings').addEventListener('click',function(){showPauseTab(true);});
+document.getElementById('tabPause').addEventListener('click',function(){showPauseTab(false);});
+document.getElementById('btnPauseBack').addEventListener('click',function(){showPauseTab(false);});
+document.getElementById('btnResume').addEventListener('click',closePause);
+document.getElementById('btnResume2').addEventListener('click',closePause);
+sensSlider.addEventListener('input',function(){setCamSens(parseFloat(this.value),true);});
+document.querySelectorAll('#sensPresets .chipBtn').forEach(function(b){
+  b.addEventListener('click',function(){setCamSens(parseFloat(b.dataset.sens),true);});});
+document.getElementById('btnSensReset').addEventListener('click',function(){
+  setCamSens(SENS_DEFAULT,true);});
+setCamSens(camSens,false);
 
 /* ================= fluxo do jogo ================= */
 var menuEl=document.getElementById('menu'),overEl=document.getElementById('over'),hudEl=document.getElementById('hud'),
@@ -1869,8 +2356,9 @@ function fmt(t){var m=(t/60)|0,s=(t%60)|0;return m+':'+(s<10?'0':'')+s;}
 function reset(){
   S.heat=20;S.time=0;S.wave=0;S.waveIn=19;S.waveHeat=0;S.level=0;S.temp=40;S.maxTemp=40;
   S.fanOn=false;S.fanFire=false;S.fanTimer=0;S.showerOn=false;S.lava=false;
-  S.acOn=true;S.poolSoup=false;S.threat=false;S.treeSafe=0;S.seen={};
-  S.treeBurn=0;S.meteorIn=2.5;clearMeteors();clearDevil();restoreTree();
+  S.acOn=true;S.poolSoup=false;S.poolFire=0;S.poolHot=0;S.inPoolHot=false;S.threat=false;S.treeSafe=0;S.seen={};
+  S.zoneFatigue={shower:0,ac:0,pool:0,fan:0,hammock:0,shade:0,umb:0};S.zoneWarn={};
+  S.treeBurn=0;S.meteorIn=2.5;clearMeteors();clearGroundLava();clearDevil();resetTree();
   S.cool={water:0,pop:0,coco:0,gole:0,hose:0,ice:0,fan2:0,melon:0,sorvete:0,market:0,tree:0,pool:0};
   S.buff={leque:0,gelado:0};S.fireT=0;S.paused=false;S.goles=3;waterLabel();
   P.y=0;P.vy=0;P.grounded=true;pShadow.scale.setScalar(1);pShadow.material.opacity=.36;
@@ -1879,13 +2367,14 @@ function reset(){
   showerFloor.material=mat(0x9adbe8);poolWater.material.color.set(0x4fc3f7);
   P.x=3.4;P.z=2.2;P.angle=-2.79;camYaw=Math.PI+.35;camPitch=.28;
   document.getElementById('pauseBtn').textContent='❚❚';
+  document.getElementById('pauseOverlay').style.display='none';
 }
 function startGame(){
   audio();reset();S.mode='play';
   camera.position.set(P.x-Math.sin(camYaw)*9.2,5.2,P.z-Math.cos(camYaw)*9.2);camera.lookAt(P.x,1.7,P.z);
   menuEl.style.display='none';overEl.style.display='none';creatorEl.style.display='none';hudEl.style.display='block';
   tone(523,784,.18,'triangle',.14);setTimeout(function(){tone(784,1046,.22,'triangle',.14);},140);
-  toast('Sobreviva! A temperatura não tem teto…');
+  toast('Sobrevive! A temperatura não tem teto…');
 }
 document.getElementById('btnPlay').addEventListener('click',function(e){e.stopPropagation();openCreator();});
 menuEl.addEventListener('click',openCreator);
@@ -1966,7 +2455,7 @@ function randomLook(){
   var pick=function(arr){return arr[(Math.random()*arr.length)|0];};
   LOOK.gender=pick(['m','f']);
   LOOK.skin=(Math.random()*SKIN_TONES.length)|0;
-  LOOK.hair=pick(['curto','cacheado','longo','careca']);
+  LOOK.hair=pick(['curto','cacheado','longo','longo-cacheado','careca']);
   LOOK.hairColor=(Math.random()*HAIR_COLORS.length)|0;
   LOOK.hat=pick(['bone','palha','bucket','sem']);
   LOOK.shirt=(Math.random()*SHIRT_COLORS.length)|0;
@@ -1982,7 +2471,7 @@ function randomLook(){
 var CREATOR_OPTS=[
   ['optGender','gender',[['m','Masculino'],['f','Feminino']]],
   ['optSkin','skin',SKIN_TONES.map(function(c,i){return [i,'',c];})],
-  ['optHair','hair',[['curto','Curto'],['cacheado','Cacheado'],['longo','Longo'],['careca','Careca']]],
+  ['optHair','hair',[['curto','Curto'],['cacheado','Cacheado'],['longo','Longo'],['longo-cacheado','Longo cacheado'],['careca','Careca']]],
   ['optHairColor','hairColor',HAIR_COLORS.map(function(c,i){return [i,'',c];})],
   ['optHat','hat',[['bone','Boné'],['palha','Chapéu de palha'],['bucket','Bucket'],['sem','Sem chapéu']]],
   ['optShirt','shirt',SHIRT_COLORS.map(function(c,i){return [i,'',c];})],
@@ -2027,9 +2516,9 @@ function startWave(){
   var msg=WAVE_MSGS[Math.min(WAVE_MSGS.length-1,S.level-1+((Math.random()*2)|0))];
   showBanner('ONDA '+S.level+' · '+Math.round(S.temp+S.level*1.5)+'°\n'+msg);
   tone(392,392,.16,'square',.09);setTimeout(function(){tone(392,587,.3,'square',.09);},190);
-  if(S.level>=3&&S.treeSafe<=0){
+  if(S.level>=3&&S.treeSafe<=0&&!S.treeDead){
     setTimeout(function(){if(S.mode==='play'&&S.wave>0)
-      toast('Motosserra ao longe… proteja a mangueira!',true);},3000);}
+      toast('Motosserra ao longe… protege a mangueira!',true);},3000);}
 }
 function gameOver(){
   S.mode='fire';S.fireT=0;flames.visible=true;
@@ -2043,8 +2532,8 @@ function gameOver(){
       'Chegou a '+Math.round(S.maxTemp)+'° na onda '+Math.max(1,S.level)+
       ' · Recorde '+Math.round(S.bestTemp)+'°';
     document.getElementById('overMsg').textContent=
-      S.maxTemp>=250?'Passou dos 250° e encarou o diabinho. Lenda da Cidade Sol!':
-      S.maxTemp>=200?'Sobreviveu até a chuva de meteoros de Jequié. Isso é lenda urbana.':
+      S.maxTemp>=150?'Passou dos 150° e encarou o diabinho. Lenda da Cidade Sol!':
+      S.maxTemp>=100?'Sobreviveu até a chuva de meteoros de Jequié. Isso é lenda urbana.':
       S.time<45?'Nem deu tempo de suar direito. O sol agradece.':
       S.maxTemp<70?'Lutou bem, mas Jequié não perdoa ninguém.':
       S.maxTemp<120?'Sobreviveu ao impossível… quase. Lenda da Cidade Sol!':
@@ -2063,7 +2552,9 @@ var heatFill=document.getElementById('heatfill'),heatPct=document.getElementById
 var last=performance.now(),acc=0;
 var reducedMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function shadeRadius(){ /* sombra generosa: protege de verdade mesmo quente */
+  if(S.treeDead)return 0;                           /* virou carvão: sombra nenhuma */
   var r=clamp(3.4-(S.temp-40)*.0022,2.75,3.4);
+  r*=.55+.45*(S.treeHP/100);                        /* mangueira sofrendo = sombra menor */
   if(S.threat&&S.treeSafe<=0)r*=.9;                 /* motosserra rondando: encolhe só um tiquinho */
   if(S.treeBurn>0)r*=.45;                           /* copa em chamas quase não faz sombra */
   return Math.max(1.1,r);}
@@ -2080,7 +2571,7 @@ function step(dt){
   if(drops.visible){var dp=drops.geometry.attributes.position;
     for(var i=0;i<dp.count;i++){var y=dp.getY(i)-dt*(S.lava?3.2:4.6);if(y<0)y=2.3;dp.setY(i,y);}
     dp.needsUpdate=true;}
-  sparks.update(dt,-5.5);fireP.update(dt,2.2);bubbleP.update(dt,1.6);
+  sparks.update(dt,-5.5);fireP.update(dt,2.2);bubbleP.update(dt,1.6);smokeP.update(dt,1.15);
   updateSignFire(t); /* placa de Jequié em chamas a partir de 100° */
   updateToast(dt);
   /* árvore treme sob ameaça; balanço de pneu embala */
@@ -2088,19 +2579,59 @@ function step(dt){
   canopy.rotation.z=shake;canopy.position.x=TREE.x+shake*2;
   treeSigns.forEach(function(s,i){s.rotation.z=shake*(2+i*.4);});
   if(tireSwing)tireSwing.rotation.x=reducedMotion?0:Math.sin(t*1.15)*.14;
-  /* mangueira em chamas (meteoro acertou): copa avermelha e solta fogo */
-  if(S.treeBurn>0){
-    if(S.mode==='play'){S.treeBurn-=dt;
-      if(S.treeBurn<=0){S.treeBurn=0;restoreTree();
-        toast('A mangueira apagou… coitada, tá toda chamuscada');}}
-    var flick=.3+Math.abs(Math.sin(t*13))*.35;
-    treeLeafMats.forEach(function(o){o.m.emissive.setHSL(.05,1,flick*.55);
-      o.m.color.copy(o.base).lerp(new THREE.Color(0x4a2c14),.55);});
-    if(Math.random()<.8)fireP.burst(TREE.x+(Math.random()-.5)*4.4,4.6+Math.random()*2,
-      TREE.z+(Math.random()-.5)*4.4,3,1,2.6);
+  /* mangueira: saúde, visual (murcha/amarela/fumaça) e incêndio final */
+  if(S.treeDead){
+    if(Math.random()<dt*2.2) /* carvão ainda fumegando */
+      smokeP.burst(TREE.x+(Math.random()-.5)*1.2,3.6+Math.random(),TREE.z+(Math.random()-.5)*1.2,1,.4,1);
+  }else{
+    if(S.mode==='play'){
+      if(S.treeBurn>0){S.treeBurn-=dt;
+        if(S.treeBurn<=0){S.treeBurn=0;restoreTree();
+          toast('A mangueira apagou… coitada, tá toda chamuscada');}}
+      var drain=0;
+      if(S.temp>110)drain+=(S.temp-110)*.005;          /* calor extremo castiga */
+      if(S.threat&&S.treeSafe<=0)drain+=.9;            /* motosserra rondando */
+      if(S.treeBurn>0)drain+=2.6;                      /* pegando fogo */
+      lavaPatches.forEach(function(lp){                /* lava perto das raízes */
+        if(lp.phase==='lava'&&Math.hypot(TREE.x-lp.x,TREE.z-lp.z)<lp.r+3.4)drain+=1.4;});
+      craterFires.forEach(function(cf){                /* fogo da cratera nas raízes */
+        if(cf.active&&Math.hypot(TREE.x-cf.x,TREE.z-cf.z)<cf.r+1.7)drain+=1.8;});
+      if(drain>0)damageTree(drain*dt);
+    }
+    if(!S.treeDead){
+      var hpK=S.treeHP/100;
+      if(S.treeBurn>0){ /* copa em chamas: avermelha e solta fogo */
+        var flick=.3+Math.abs(Math.sin(t*13))*.35;
+        treeLeafMats.forEach(function(o){o.m.emissive.setHSL(.05,1,flick*.55);
+          o.m.color.copy(o.base).lerp(LEAF_CHAR,.55);});
+        if(Math.random()<.8)fireP.burst(TREE.x+(Math.random()-.5)*4.4,4.6+Math.random()*2,
+          TREE.z+(Math.random()-.5)*4.4,3,1,2.6);
+      }else{ /* verde → amarela/murcha → seca conforme a saúde cai */
+        treeLeafMats.forEach(function(o){o.m.emissive.setHex(0x000000);
+          if(hpK>.55)o.m.color.copy(o.base).lerp(LEAF_YELLOW,(1-hpK)*1.1);
+          else o.m.color.copy(o.base).lerp(LEAF_YELLOW,.5)
+            .lerp(LEAF_DRY,(.55-hpK)/.55*.85);});
+        if(S.treeHP<32&&Math.random()<dt*7) /* crítica: fumegando */
+          smokeP.burst(TREE.x+(Math.random()-.5)*3.4,6.2+Math.random()*.8,
+            TREE.z+(Math.random()-.5)*3.4,1,.5,1.2);
+        if(S.treeHP<18&&Math.random()<dt*5) /* brasinhas na copa seca */
+          fireP.burst(TREE.x+(Math.random()-.5)*3.6,5.2+Math.random()*1.4,
+            TREE.z+(Math.random()-.5)*3.6,1,.5,1.4);
+      }
+      canopy.position.y=-(1-hpK)*.35;                  /* copa murcha, caidinha */
+      canopy.scale.set(1-(1-hpK)*.12,1-(1-hpK)*.18,1-(1-hpK)*.12);
+    }
   }
+  /* piscina em chamas (meteoro caiu nela): água laranja borbulhando */
+  if(S.poolHot>0&&S.poolFire<=0){ /* piscina traíra: água laranja borbulhando */
+    poolWater.material.color.setHSL(.09,.85,.52);
+    if(Math.random()<.5)fireP.burst(POOL.x+(Math.random()-.5)*2.6,1.2,POOL.z+(Math.random()-.5)*2.6,2,.6,1.8);}
+  if(S.poolFire>0){
+    poolWater.material.color.setHSL(.055+Math.abs(Math.sin(t*7))*.02,.95,.5);
+    if(Math.random()<.85)fireP.burst(POOL.x+(Math.random()-.5)*2.8,1.25,POOL.z+(Math.random()-.5)*2.8,3,.8,2.6);}
   updateMeteors(dt);
-  updateDevil(dt,t); /* diabinho a partir de 250° */
+  updateGroundLava(dt,t); /* chão de lava a partir de 110° */
+  updateDevil(dt,t); /* diabinho a partir de 150° */
 
   if(S.mode==='create'){
     /* prévia 3D: câmera fixa, personagem parado de frente.
@@ -2148,6 +2679,15 @@ function step(dt){
   if(S.buff.leque>0)S.buff.leque-=dt;
   if(S.buff.gelado>0)S.buff.gelado-=dt;
   if(S.treeSafe>0)S.treeSafe-=dt;
+  if(S.poolHot>0){S.poolHot-=dt;
+    if(S.poolHot<=0){S.poolHot=0;
+      if(S.poolFire<=0)poolWater.material.color.set(S.poolSoup?0x9db86a:0x4fc3f7);
+      toast('A piscina voltou a ser piscina… por enquanto');}}
+  if(S.poolFire>0){S.poolFire-=dt;
+    if(S.poolFire<=0){S.poolFire=0;
+      poolWater.material.color.set(S.poolSoup?0x9db86a:0x4fc3f7);
+      toast(S.poolSoup?'A piscina apagou… mas continua sopa quente':
+        'A piscina apagou e voltou a ser piscina');}}
 
   /* ondas + temperatura INFINITA */
   if(S.wave>0){S.wave-=dt;if(S.wave<=0){toast('A onda passou… mas o calor continua subindo');
@@ -2172,21 +2712,26 @@ function step(dt){
   if(S.temp>62&&Math.random()<dt*(2+hf*9))           /* asfalto borbulhando */
     bubbleP.burst((Math.random()-.5)*8.6,.15,P.z+(Math.random()-.5)*26,2,.3,.9);
   if(!S.seen.t60&&S.temp>=60){S.seen.t60=1;toast('60°! Os refrescos começam a trair…',true);}
-  if(!S.seen.t100&&S.temp>=100){S.seen.t100=1;showBanner('100 GRAUS!\nA placa de Jequié e o outdoor pegaram fogo!');}
-  if(!S.seen.t150&&S.temp>=150){S.seen.t150=1;showBanner(Math.round(S.temp)+'°…\nisso não é mais clima, é castigo');}
-  if(!S.seen.t200&&S.temp>=200){S.seen.t200=1;S.meteorIn=.7;
-    showBanner('200 GRAUS!\nAgora cai METEORO DE FOGO do céu!');
+  if(!S.seen.t100&&S.temp>=100){S.seen.t100=1;S.meteorIn=.9;
+    showBanner('100 GRAUS!\nMeteoros de fogo + placas pegando fogo!');
     setTimeout(function(){if(S.mode==='play')
-      toast('Desvie dos círculos vermelhos no chão!',true);},3000);
+      toast('Desvia dos círculos vermelhos — e do fogo que fica na cratera!',true);},3000);
     tone(196,196,.2,'square',.1);setTimeout(function(){tone(196,98,.5,'square',.1);},230);}
-  if(!S.seen.t250&&S.temp>=250){S.seen.t250=1;
-    showBanner('250 GRAUS!\nO diabinho apareceu!');
+  if(!S.seen.t110&&S.temp>=110){S.seen.t110=1;
+    showBanner('110 GRAUS!\nO chão vira lava — sai de cima do aviso vermelho!');
+    tone(196,98,.45,'square',.1);}
+  if(!S.seen.t150&&S.temp>=150){S.seen.t150=1;
+    showBanner('150 GRAUS!\nO diabinho apareceu!');
     setTimeout(function(){if(S.mode==='play')
-      toast('Desvie das bolas de fogo dele!',true);},3400);}
+      toast('Desvia das bolas de fogo dele!',true);},3400);}
+  if(!S.seen.t200&&S.temp>=200){S.seen.t200=1;
+    toast('200°! Os meteoros tão ficando GIGANTES — sai do círculo!',true);}
+  if(!S.seen.t220&&S.temp>=220){S.seen.t220=1;
+    showBanner(Math.round(S.temp)+'°…\nisso não é mais clima, é castigo');}
   if(!S.seen.t320&&S.temp>=320){S.seen.t320=1;
     showBanner(Math.round(S.temp)+'°!\nOs meteoros tão maiores e mais rápidos');}
   /* chuva de meteoros: quanto mais quente, mais frequente e maior */
-  if(S.temp>=200){
+  if(S.temp>=100){
     S.meteorIn-=dt;
     if(S.meteorIn<=0){spawnMeteor();S.meteorIn=meteorInterval();}
     if(Math.random()<dt*2.6) /* brasas caindo do céu */
@@ -2208,8 +2753,8 @@ function step(dt){
   /* piscina vira sopa */
   var soup=S.temp>92;
   if(soup!==S.poolSoup){S.poolSoup=soup;
-    poolWater.material.color.set(soup?0x9db86a:0x4fc3f7);
-    if(soup)toast('A piscina virou sopa morna…',true);}
+    if(S.poolFire<=0&&S.poolHot<=0)poolWater.material.color.set(soup?0x9db86a:0x4fc3f7);
+    if(soup)toast('A piscina virou sopa quente! Ficar nela esquenta',true);}
   iceCubes.forEach(function(c){var s=clamp(1.15-(S.temp-40)/160,.25,1);c.scale.set(s,s,s);});
 
   /* movimento (com colisão e deslize) */
@@ -2256,24 +2801,87 @@ function step(dt){
   if(inPool&&Math.random()<.4)sparks.burst(P.x,1.2,P.z,2,1.4,1.6);
   if(inShower&&S.lava&&Math.random()<.7)fireP.burst(P.x,2.4,P.z,3,.7,1.6);
 
-  var rate,zoneName,zoneHint='';
-  if(inShower&&S.lava){rate=11;zoneName='NA LAVA!';}
+  /* aviso engraçado ao entrar (ou ao virar) piscina quente */
+  /* piscina traíra: de vez em quando esquenta do nada, mesmo antes da sopa */
+  if(inPool&&S.poolFire<=0&&S.poolHot<=0&&!S.poolSoup&&S.temp>62&&
+     Math.random()<dt*clamp((S.temp-62)/900,.004,.03)){
+    S.poolHot=5;toast('A piscina te traiu! A água esquentou do nada',true);
+    fireP.burst(P.x,1.4,P.z,20,1.8,2.4);}
+  if(inPool&&(S.poolFire>0||S.poolSoup||S.poolHot>0)){
+    if(!S.inPoolHot){S.inPoolHot=true;
+      if(S.poolFire>0)toast('Você entrou na piscina PEGANDO FOGO?! Sai daí!',true);
+      else if(S.poolSoup)toast('Isso não é piscina, é sopa! Sai daí que esquenta',true);}}
+  else if(!inPool)S.inPoolHot=false;
+  var rate,zoneName,zoneHint='',coolZone=null;
+  var craterFire=inCraterFire();
+  if(craterFire&&craterPushT<=0){ /* encostou no fogo do meteoro: JÁ ERA */
+    craterPushT=.8;
+    var ca=Math.atan2(P.z-craterFire.z,P.x-craterFire.x);
+    if(Math.hypot(P.x-craterFire.x,P.z-craterFire.z)<.25)ca=P.angle;
+    hurtBy(40,'JÁ ERA! Encostou no fogo do meteoro!');
+    for(var ck=0;ck<6;ck++)tryMove(Math.cos(ca)*.34,Math.sin(ca)*.34);
+    fireP.burst(P.x,.6,P.z,30,2,3.2);
+    camShake=Math.max(camShake,.45);
+    if(S.heat>=100){gameOver();return;}}
+  var groundLava=inGroundLava();
+  if(groundLava&&lavaPushT<=0){ /* pisou na lava: queima, empurra pra fora e avisa */
+    lavaPushT=.5;
+    var la=Math.atan2(P.z-groundLava.z,P.x-groundLava.x);
+    if(Math.hypot(P.x-groundLava.x,P.z-groundLava.z)<.25)la=P.angle;
+    for(var lk=0;lk<5;lk++)tryMove(Math.cos(la)*.3,Math.sin(la)*.3);
+    fireP.burst(P.x,.5,P.z,22,1.6,3);
+    tone(300,90,.35,'sawtooth',.1);noise(.35,.12,700);
+    if(lavaToastT<=0){lavaToastT=4;
+      toast('CHÃO DE LAVA! Sai daí!',true);}}
+  if(craterFire){rate=26;zoneName='NO FOGO DO METEORO!';
+    zoneHint='Sai do fogo da cratera!';}
+  else if(groundLava){rate=17+clamp((S.temp-110)*.03,0,9);zoneName='NA LAVA!';
+    zoneHint='Sai da lava!';}
+  else if(inShower&&S.lava){rate=11;zoneName='NA LAVA!';}
   else if(inFan&&S.fanFire){rate=8;zoneName='vento de fogo!';}
   else if(inShade&&S.treeBurn>0){rate=6;zoneName='sombra em chamas!';
-    zoneHint='Mangueira em chamas! Usa USAR nela';}
-  else if(inShower){rate=-12*eff;zoneName='no banho';}
-  else if(inAC){rate=-9.5*eff;zoneName='no ar da loja';}
-  else if(inPool){rate=(S.poolSoup?-2.2:-7.5)*eff;zoneName=S.poolSoup?'na sopa':'na piscina';}
-  else if(inFan){rate=-7*eff;zoneName='no ventilador';}
-  else if(inHammock){rate=-4.6*eff;zoneName='na rede';zoneHint='Rede na sombra';}
-  else if(inShade){rate=-(2.6+1.2*eff)*clamp(1-Math.max(0,S.temp-250)/260,.45,1); /* sombra segura/baixa o calor; só cede depois de 250° */zoneName=S.threat&&S.treeSafe<=0?'sombra ameaçada!':'na sombra';
-    if(S.threat&&S.treeSafe<=0)zoneHint='Proteja a mangueira!';}
-  else if(inUmb){rate=-3.3*eff;zoneName='no guarda-sol';zoneHint='Guarda-sol';}
+    zoneHint='Mangueira em chamas! Aperta USAR nela';}
+  else if(inPool&&S.poolFire>0){rate=9.5;zoneName='PISCINA EM CHAMAS!';
+    zoneHint='Sai da piscina em chamas!';}
+  else if(inPool&&S.poolHot>0){rate=4.5;zoneName='piscina traíra!';
+    zoneHint='Sai daí! A piscina te traiu';}
+  else if(inPool&&S.poolSoup){ /* sopa NÃO refresca: esquenta, pior conforme sobe a temperatura */
+    rate=2.6+clamp((S.temp-92)/32,0,3.4);zoneName='na sopa quente!';
+    zoneHint='Sai daí! A piscina virou sopa';}
+  else if(inShower){rate=-12*eff;zoneName='no banho';coolZone='shower';}
+  else if(inAC){rate=-9.5*eff;zoneName='no ar da loja';coolZone='ac';}
+  else if(inPool){rate=-7.5*eff;zoneName='na piscina';coolZone='pool';}
+  else if(inFan){rate=-7*eff;zoneName='no ventilador';coolZone='fan';}
+  else if(inHammock){rate=-4.6*eff;zoneName='na rede';zoneHint='Rede na sombra';coolZone='hammock';}
+  else if(inShade){rate=-(2.6+1.2*eff)*clamp(1-Math.max(0,S.temp-250)/260,.45,1); /* sombra segura/baixa o calor; só cede depois de 250° */    zoneName=S.threat&&S.treeSafe<=0?'sombra ameaçada!':
+      S.treeHP<32?'sombra sofrendo!':'na sombra';coolZone='shade';
+    if(S.threat&&S.treeSafe<=0)zoneHint='Protege a mangueira!';
+    else if(S.treeHP<45)zoneHint='Rega a mangueira com USAR!';}
+  else if(inUmb){rate=-3.3*eff;zoneName='no guarda-sol';zoneHint='Guarda-sol';coolZone='umb';}
   else{rate=1.35+(Math.min(S.temp,250)-40)*.03+Math.max(0,S.temp-250)*.105;
     if(Math.abs(P.x)<5)rate+=.55;                     /* asfalto fervendo */
     rate*=1+.45*S.waveHeat; /* onda aperta aos poucos; depois de 250° o calor dispara */
     /* sem aquecimento extra por andar rápido: a velocidade nova é o normal justo */
-    zoneName=nearAC?'ar desligado!':'no sol';}
+    zoneName=nearAC?'ar desligado!':
+      (S.treeDead&&Math.hypot(P.x-TREE.x,P.z-TREE.z)<3.6)?'sombra que já foi…':'no sol';
+    if(S.treeDead&&Math.hypot(P.x-TREE.x,P.z-TREE.z)<3.6)
+      zoneHint='A mangueira virou carvão';
+  }
+  /* retorno decrescente: parado no mesmo refresco, o resfriamento estagna
+     e o sol volta a ganhar devagar — tem que trocar de lugar. A fadiga de
+     cada refresco cai enquanto você usa outro (ou tá no sol). */
+  for(var zk in S.zoneFatigue)if(zk!==coolZone){
+    S.zoneFatigue[zk]=Math.max(0,S.zoneFatigue[zk]-dt*1.5);
+    if(S.zoneFatigue[zk]<3)S.zoneWarn[zk]=0;}
+  if(coolZone){
+    S.zoneFatigue[coolZone]=Math.min(11,S.zoneFatigue[coolZone]+dt);
+    var fresh=zoneFreshness(S.zoneFatigue[coolZone]);
+    var creep=clamp(.35+(S.temp-40)*.004,.35,1.1);
+    rate=rate*fresh+creep*(1-fresh);
+    if(fresh<.45&&!S.zoneWarn[coolZone]){S.zoneWarn[coolZone]=1;
+      toast('Esse refresco cansou! Troca de lugar pra esfriar de novo',true);}
+    if(fresh<=.03){zoneName+=' · estagnou!';if(!zoneHint)zoneHint='Troca de refresco!';}
+    else if(fresh<.45)zoneName+=' · cansando';}
   if(rate>0){if(S.buff.leque>0)rate*=.55;if(S.buff.gelado>0)rate*=.4;}
   if(S.buff.gelado>0)rate-=2.6*eff;
   S.heat=clamp(S.heat+rate*dt,0,100);
@@ -2306,8 +2914,8 @@ function step(dt){
   heatWrap.classList.toggle('danger',S.heat>80);
   tempEl.textContent=Math.round(S.temp)+'°C';
   tempEl.className='chip'+(S.temp>=100?' hell':S.temp>=62?' hot':'');
-  meteorChipEl.style.display=S.temp>=200?'inline-block':'none';
-  meteorChipEl.textContent=S.temp>=250?'DIABINHO!':'METEOROS!';
+  meteorChipEl.style.display=S.temp>=100?'inline-block':'none';
+  meteorChipEl.textContent=S.temp>=150?'DIABINHO!':'METEOROS!';
   waveEl.textContent=S.wave>0?'ONDA '+S.level+'!':'onda em '+Math.ceil(S.waveIn)+'s';
   clockEl.textContent=fmt(S.time);
   var buffTxt=S.buff.gelado>0?' · gelado':S.buff.leque>0?' · leque':'';
@@ -2360,12 +2968,28 @@ window.__jogo={S:S,P:P,look:LOOK,start:startGame,use:useAction,jump:jump,collide
          meteor:function(x,z){return spawnMeteor(
            typeof x==='number'?x:P.x+2.6,typeof z==='number'?z:P.z+1.2);},
          meteors:function(){return meteors.filter(function(m){return m.active;}).length;},
+         meteorScale:meteorScaleAt,
+         groundLava:function(){return {
+           patches:lavaPatches.filter(function(lp){return lp.phase!=='off';})
+             .map(function(lp){return {phase:lp.phase,x:+lp.x.toFixed(1),z:+lp.z.toFixed(1),r:+lp.r.toFixed(2)};})};},
+         lavaAt:function(x,z){return spawnGroundLavaAt(
+           typeof x==='number'?x:P.x+3.2,typeof z==='number'?z:P.z+1.6,2.8);},
          devil:function(){return {active:D.active,state:D.state,x:D.x,y:D.y,z:D.z,
            throws:D.throws,hits:D.hits,
            balls:fireballs.filter(function(b){return b.active;}).length};},
          fireball:function(){if(!D.active)spawnDevil();
            D.aimX=P.x;D.aimZ=P.z;throwFireball();},
          fanFire:function(){S.fanOn=true;setFanFire(true);},
+         poolFire:function(){S.poolFire=7;},
+         poolHot:function(){S.poolHot=5;},
+         tree:function(){return {hp:Math.round(S.treeHP),dead:S.treeDead,burn:+S.treeBurn.toFixed(1)};},
+         setTreeHP:function(v){S.treeHP=clamp(v,0,100);if(S.treeHP<=0)killTree();},
+         craterFires:function(){return craterFires.filter(function(cf){return cf.active;})
+           .map(function(cf){return {x:+cf.x.toFixed(1),z:+cf.z.toFixed(1),r:+cf.r.toFixed(2),
+             t:+cf.t.toFixed(2),dur:+cf.dur.toFixed(2)};});},
+         freshness:zoneFreshness,
+         fatigue:function(){return S.zoneFatigue;},
+         blastBlocked:blastBlocked,
          lava:function(){S.showerOn=true;drops.visible=true;S.level=Math.max(S.level,2);
            S.wave=12;S.temp=Math.max(S.temp,70);updateLava(true);}}};
 })();
