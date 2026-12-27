@@ -237,7 +237,7 @@
   <div class="how">Manche pra andar · PULAR pra pular · arraste a tela pra olhar.<br>
   Água, ventilador, banho, piscina, ar, mercado, gelo
   e a sombra da última mangueira da rua.<br>
-  No calor extremo o refresco trai, mas tudo recarrega mais rápido — e aos 200° cai meteoro de fogo do céu.</div>
+  No calor extremo o refresco trai, mas tudo recarrega mais rápido — aos 200° cai meteoro de fogo do céu e aos 250°… o diabinho aparece.</div>
   <div class="credit">
     <span class="who">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="2.4" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.3" fill="#ffd23f" stroke="none"/></svg>
@@ -1346,6 +1346,316 @@ function updateMeteors(dt){
     if(e.t>=1)e.m.visible=false;});
 }
 
+/* ================= O DIABINHO (a partir de 250°) =================
+   Surge voando, fica rondando na frente do jogador e joga bolas de fogo.
+   Justo, mas difícil: ele telegrafa o arremesso (levanta o tridente, a bola
+   cresce na mão e um anel marca onde ela vai cair) — dá pra desviar andando
+   ou pulando. Quanto mais passa de 250°, mais rápido ele joga. */
+var D={active:false,state:'off',t:0,throwIn:2,windupDur:.65,invuln:0,pending:0,
+  x:0,y:3,z:0,side:0,aimX:0,aimZ:0,pvx:0,pvz:0,lastX:0,lastZ:0,missToastAt:-9,hits:0,throws:0};
+var devilG=new THREE.Group();devilG.visible=false;scene.add(devilG);
+var devilParts={};
+(function buildDevil(){
+  function dmat(c,em){return new THREE.MeshLambertMaterial({color:c,emissive:em||0x000000});}
+  var RED=dmat(0xd92b1f,0x3d0500),RED_D=dmat(0xa3160f,0x2a0300),PINK=dmat(0xff9d7a),
+      CREAM=dmat(0xf7e3b0),DARK=dmat(0x3a1408),WING=new THREE.MeshLambertMaterial(
+      {color:0x7a1420,emissive:0x1c0208,side:THREE.DoubleSide}),
+      GOLD=dmat(0xffb703,0x4a2c00);
+  function part(geo,m,x,y,z,parent){var q=new THREE.Mesh(geo,m);
+    q.position.set(x,y,z);q.castShadow=true;(parent||devilG).add(q);return q;}
+  /* corpinho barrigudo */
+  var body=part(new THREE.SphereGeometry(.52,16,13),RED,0,.95,0);body.scale.set(1,1.16,.92);
+  var belly=part(new THREE.SphereGeometry(.38,14,11),PINK,0,.86,.3);belly.scale.set(.86,1.08,.55);
+  /* cabeça grande de desenho animado */
+  var head=new THREE.Group();head.position.y=1.8;devilG.add(head);devilParts.head=head;
+  var skull=part(new THREE.SphereGeometry(.58,18,14),RED,0,0,0,head);skull.scale.set(1.06,.96,.96);
+  var snout=part(new THREE.SphereGeometry(.3,13,10),PINK,0,-.2,.42,head);snout.scale.set(1.12,.72,.8);
+  part(new THREE.SphereGeometry(.09,9,7),RED_D,0,-.1,.68,head);            /* nariz */
+  [-1,1].forEach(function(s){
+    part(new THREE.SphereGeometry(.145,11,9),dmat(0xffffff),.23*s,.14,.5,head);
+    part(new THREE.SphereGeometry(.065,9,7),DARK,.23*s,.13,.62,head);     /* pupila */
+    var brow=part(new THREE.BoxGeometry(.32,.075,.06),DARK,.24*s,.35,.53,head);
+    brow.rotation.z=-.5*s;                                                  /* sobrancelha brava */
+    var horn=part(new THREE.ConeGeometry(.15,.58,9),CREAM,.4*s,.55,-.02,head);
+    horn.rotation.z=-.48*s;                                                 /* chifrinho */
+    var hornTip=part(new THREE.ConeGeometry(.08,.3,8),CREAM,.56*s,.78,-.02,head);
+    hornTip.rotation.z=-.95*s;
+    var ear=part(new THREE.ConeGeometry(.17,.48,8),RED,.64*s,.02,0,head);
+    ear.scale.z=.45;ear.rotation.z=-1.85*s;                                 /* orelha pontuda */
+    var fang=part(new THREE.ConeGeometry(.055,.18,7),dmat(0xffffff),.17*s,-.42,.55,head);
+    fang.rotation.z=Math.PI;});                                             /* presinha */
+  var grin=part(new THREE.TorusGeometry(.23,.045,8,18,Math.PI),DARK,0,-.26,.53,head);
+  grin.rotation.z=Math.PI;                                                  /* sorrisão malvado */
+  devilParts.headFlames=[];
+  [-.14,0,.14].forEach(function(x,i){                                       /* foguinho no topo */
+    var f=part(new THREE.ConeGeometry(.1,.34,7),
+      new THREE.MeshBasicMaterial({color:i===1?0xffd23f:0xff6d00,transparent:true,opacity:.95}),
+      x,.62,0,head);f.castShadow=false;devilParts.headFlames.push(f);});
+  /* asas de morcego (silhueta recortada) */
+  function wingGeo(){var sh=new THREE.Shape();
+    sh.moveTo(0,0);sh.lineTo(1.25,.62);sh.lineTo(.98,.08);sh.lineTo(1.32,-.28);
+    sh.lineTo(.72,-.26);sh.lineTo(.8,-.66);sh.lineTo(.32,-.38);sh.lineTo(0,-.5);sh.closePath();
+    return new THREE.ExtrudeGeometry(sh,{depth:.05,bevelEnabled:false});}
+  devilParts.wingL=new THREE.Group();devilParts.wingL.position.set(-.42,1.42,-.34);devilG.add(devilParts.wingL);
+  devilParts.wingR=new THREE.Group();devilParts.wingR.position.set(.42,1.42,-.34);devilG.add(devilParts.wingR);
+  var wl=part(wingGeo(),WING,0,0,0,devilParts.wingL);wl.scale.x=-1;
+  part(wingGeo(),WING,0,0,0,devilParts.wingR);
+  /* braços (ombro gira: o direito arremessa) */
+  function arm(side){
+    var g=new THREE.Group();g.position.set(.52*side,1.28,0);devilG.add(g);
+    var a=part(new THREE.CylinderGeometry(.12,.14,.58,9),RED,.1*side,-.26,0,g);
+    a.rotation.z=.22*side;
+    part(new THREE.SphereGeometry(.17,11,9),RED,.17*side,-.56,0,g);        /* mãozinha */
+    [-.09,0,.09].forEach(function(off){                                     /* garrinhas */
+      var claw=part(new THREE.ConeGeometry(.035,.14,6),CREAM,.17*side+off,-.72,.05,g);
+      claw.rotation.x=.5;claw.rotation.z=Math.PI;});
+    return g;}
+  devilParts.armL=arm(-1);devilParts.armR=arm(1);
+  /* tridente dourado na mão direita */
+  var tri=new THREE.Group();tri.position.set(.17,-.56,.06);devilParts.armR.add(tri);
+  part(new THREE.CylinderGeometry(.045,.045,1.85,8),GOLD,0,.28,0,tri);
+  part(new THREE.BoxGeometry(.56,.08,.08),GOLD,0,1.12,0,tri);
+  [-.24,0,.24].forEach(function(x,i){
+    part(new THREE.CylinderGeometry(.035,.035,i===1?.5:.38,7),GOLD,x,i===1?1.36:1.3,0,tri);
+    part(new THREE.ConeGeometry(.07,.2,7),GOLD,x,i===1?1.7:1.58,0,tri);});
+  devilParts.trident=tri;
+  /* perninhas balançando + casquinhos */
+  devilParts.legL=new THREE.Group();devilParts.legL.position.set(-.24,.48,0);devilG.add(devilParts.legL);
+  devilParts.legR=new THREE.Group();devilParts.legR.position.set(.24,.48,0);devilG.add(devilParts.legR);
+  [devilParts.legL,devilParts.legR].forEach(function(g){
+    part(new THREE.CylinderGeometry(.12,.13,.42,9),RED,0,-.18,0,g);
+    var hoof=part(new THREE.ConeGeometry(.15,.3,8),DARK,0,-.46,.07,g);
+    hoof.rotation.x=1.25;hoof.scale.z=1.25;});
+  /* rabo com ponta de seta */
+  devilParts.tail=new THREE.Group();devilParts.tail.position.set(0,.72,-.42);devilG.add(devilParts.tail);
+  var curve=new THREE.CatmullRomCurve3([new THREE.Vector3(0,0,0),
+    new THREE.Vector3(.34,-.34,-.55),new THREE.Vector3(.72,-.16,-.92),
+    new THREE.Vector3(.86,.34,-1.02)]);
+  part(new THREE.TubeGeometry(curve,14,.065,7),RED_D,0,0,0,devilParts.tail);
+  var arrow=part(new THREE.ConeGeometry(.2,.46,4),RED_D,.88,.56,-1.03,devilParts.tail);
+  arrow.scale.z=.4;arrow.rotation.y=Math.PI/4;
+  /* bola de fogo crescendo na mão durante a mira */
+  devilParts.handBall=new THREE.Group();devilParts.handBall.position.set(.7,2.08,.32);
+  devilParts.handBall.visible=false;devilG.add(devilParts.handBall);
+  var hb=new THREE.Mesh(new THREE.SphereGeometry(.3,13,10),
+    new THREE.MeshBasicMaterial({color:0xff6d00,transparent:true,opacity:.95}));
+  devilParts.handBall.add(hb);
+  var hb2=new THREE.Mesh(new THREE.SphereGeometry(.18,11,8),
+    new THREE.MeshBasicMaterial({color:0xffd23f}));
+  devilParts.handBall.add(hb2);
+  var hbGlow=new THREE.Mesh(new THREE.SphereGeometry(.46,12,9),
+    new THREE.MeshBasicMaterial({color:0xff8a3c,transparent:true,opacity:.3,depthWrite:false}));
+  devilParts.handBall.add(hbGlow);
+  devilParts.glow=new THREE.PointLight(0xff7a1a,0,7,2);
+  devilParts.glow.position.set(0,2,1.2);devilG.add(devilParts.glow);
+})();
+var devilShadow=blob(0,0,.62,.3);devilShadow.visible=false;
+/* anel que marca onde a bola vai cair (o aviso pra desviar) */
+var devilMark=new THREE.Group();devilMark.visible=false;scene.add(devilMark);
+(function(){
+  var disc=new THREE.Mesh(new THREE.CircleGeometry(1.15,28),
+    new THREE.MeshBasicMaterial({color:0xff3d00,transparent:true,opacity:.18,depthWrite:false}));
+  disc.rotation.x=-Math.PI/2;disc.position.y=.06;disc.renderOrder=3;devilMark.add(disc);
+  var ring=new THREE.Mesh(new THREE.RingGeometry(1.02,1.15,32),
+    new THREE.MeshBasicMaterial({color:0xff2a00,transparent:true,opacity:.95,depthWrite:false,side:THREE.DoubleSide}));
+  ring.rotation.x=-Math.PI/2;ring.position.y=.075;ring.renderOrder=4;devilMark.add(ring);
+  devilParts.markRing=ring;})();
+/* bolas de fogo em voo */
+var fireballs=[];
+(function(){
+  for(var i=0;i<8;i++){
+    var g=new THREE.Group();g.visible=false;scene.add(g);
+    var core=new THREE.Mesh(new THREE.SphereGeometry(.3,14,11),
+      new THREE.MeshLambertMaterial({color:0xff5a00,emissive:0xff4400,emissiveIntensity:1}));
+    core.castShadow=true;g.add(core);
+    var inner=new THREE.Mesh(new THREE.SphereGeometry(.18,11,8),
+      new THREE.MeshBasicMaterial({color:0xffd23f}));g.add(inner);
+    var glow=new THREE.Mesh(new THREE.SphereGeometry(.5,12,9),
+      new THREE.MeshBasicMaterial({color:0xff8a3c,transparent:true,opacity:.3,depthWrite:false}));
+    g.add(glow);
+    var tail=new THREE.Mesh(new THREE.ConeGeometry(.27,1.25,10),
+      new THREE.MeshBasicMaterial({color:0xff6d00,transparent:true,opacity:.85,depthWrite:false}));
+    tail.rotation.x=-Math.PI/2;tail.position.z=-.82;g.add(tail);
+    var tail2=new THREE.Mesh(new THREE.ConeGeometry(.16,.85,9),
+      new THREE.MeshBasicMaterial({color:0xffd23f,transparent:true,opacity:.9,depthWrite:false}));
+    tail2.rotation.x=-Math.PI/2;tail2.position.z=-.6;g.add(tail2);
+    fireballs.push({g:g,active:false,t:0,dur:.8,arc:1.4,
+      from:new THREE.Vector3(),to:new THREE.Vector3()});}
+})();
+function devilOver(){return Math.max(0,S.temp-250);}
+function devilLaugh(){ /* risadinha do diabinho: ha-ha-ha */
+  [660,880,660,990].forEach(function(f,i){
+    setTimeout(function(){tone(f,f*.72,.13,'square',.055);},i*115);});}
+function spawnDevil(){
+  D.active=true;D.state='enter';D.t=0;D.throwIn=1.6;D.invuln=0;D.pending=0;
+  var fx=Math.sin(camYaw),fz=Math.cos(camYaw);
+  D.x=clamp(P.x+fx*7.5,-10.5,10.5);D.z=clamp(P.z+fz*7.5,-24,26);D.y=6.2;
+  devilG.visible=true;devilShadow.visible=true;devilG.scale.setScalar(.01);
+  fireP.burst(D.x,3.4,D.z,46,3.2,3);fireP.burst(D.x,4.6,D.z,24,2,2);
+  noise(.7,.16,600);tone(160,880,.55,'sawtooth',.07);devilLaugh();
+  camShake=Math.max(camShake,.3);}
+function clearDevil(){
+  D.active=false;D.state='off';D.pending=0;D.hits=0;D.throws=0;
+  devilG.visible=false;devilShadow.visible=false;devilMark.visible=false;
+  devilParts.handBall.visible=false;devilParts.glow.intensity=0;
+  fireballs.forEach(function(b){b.active=false;b.g.visible=false;});}
+function throwFireball(){
+  var b=null;
+  for(var i=0;i<fireballs.length;i++)if(!fireballs[i].active){b=fireballs[i];break;}
+  if(!b)return;
+  devilG.updateMatrixWorld(true);
+  b.from.copy(devilParts.handBall.getWorldPosition(new THREE.Vector3()));
+  b.to.set(D.aimX,.5,D.aimZ);
+  var dist=b.from.distanceTo(b.to);
+  var speed=clamp(10.5+devilOver()*.035,10.5,16.5);
+  b.dur=clamp(dist/speed,.58,1.05);
+  b.arc=clamp(dist*.16,.9,2.1);
+  b.t=0;b.active=true;b.g.visible=true;b.g.position.copy(b.from);
+  D.throws++;
+  tone(900,240,.32,'sawtooth',.06);noise(.3,.07,900);
+  fireP.burst(b.from.x,b.from.y,b.from.z,14,1.4,1.2);}
+function fireballImpact(b,direct){
+  b.active=false;b.g.visible=false;
+  var x=b.g.position.x,z=b.g.position.z;
+  var ex=null;explosions.forEach(function(e){if(e.t>=1&&!ex)ex=e;});
+  if(ex){ex.t=0;ex.max=1.45;ex.m.position.set(x,.65,z);ex.m.visible=true;}
+  var sc=null;scorches.forEach(function(e){if(e.t>=1&&!sc)sc=e;});
+  if(sc&&!direct){sc.t=0;sc.r=1.05;sc.m.position.set(x,.045,z);
+    sc.m.scale.set(sc.r,sc.r,1);sc.m.visible=true;}
+  fireP.burst(x,.8,z,30,2.6,3.4);
+  var pd=Math.hypot(P.x-x,P.z-z);
+  noise(.55,clamp(.2-pd*.02,.05,.2),620);tone(200,50,.5,'sawtooth',.08);
+  camShake=Math.max(camShake,clamp(.4-pd*.05,0,.4));
+  if(S.mode!=='play')return;
+  var splash=!direct&&pd<1.18&&P.y<.95; /* pular alto escapa da explosão no chão */
+  if((direct||splash)&&D.invuln<=0){
+    D.invuln=.9;D.hits++;
+    var dmg=Math.round(9+clamp(devilOver()/25,0,6));
+    hurtBy(dmg,direct?'BOLA DE FOGO NA CARA! O diabinho tá rindo de você':
+      'A bola de fogo explodiu nos teus pés!');
+    devilLaugh();
+    var ka=Math.atan2(P.z-D.z,P.x-D.x)||0;
+    for(var k=0;k<4;k++)tryMove(Math.cos(ka)*.3,Math.sin(ka)*.3);
+    if(S.heat>=100)gameOver();
+  }else if(!direct&&pd<2.3&&S.time-D.missToastAt>7){
+    D.missToastAt=S.time;
+    toast('Desviou da bola de fogo! O diabinho ficou bravo');
+    tone(700,1150,.15,'triangle',.08);}}
+function updateDevil(dt,t){
+  if(S.paused)return;
+  /* velocidade do jogador (pra mira adiantada, mas desviável) */
+  if(dt>0){D.pvx=lerp(D.pvx,(P.x-D.lastX)/dt,.35);D.pvz=lerp(D.pvz,(P.z-D.lastZ)/dt,.35);
+    D.lastX=P.x;D.lastZ=P.z;}
+  if(D.invuln>0)D.invuln-=dt;
+  /* bolas em voo andam mesmo se o diabinho sumir da tela */
+  fireballs.forEach(function(b){
+    if(!b.active)return;
+    b.t+=dt/b.dur;
+    var k=Math.min(1,b.t);
+    var px=lerp(b.from.x,b.to.x,k),
+        py=lerp(b.from.y,b.to.y,k)+Math.sin(k*Math.PI)*b.arc,
+        pz=lerp(b.from.z,b.to.z,k);
+    b.g.position.set(px,py,pz);
+    var nk=Math.min(1,k+.04);
+    b.g.lookAt(lerp(b.from.x,b.to.x,nk),
+      lerp(b.from.y,b.to.y,nk)+Math.sin(nk*Math.PI)*b.arc,lerp(b.from.z,b.to.z,nk));
+    b.g.rotation.z+=dt*9;
+    if(Math.random()<.92)fireP.burst(px,py,pz,2,.55,.7);
+    var pd3=Math.hypot(P.x-px,(P.y+1.25)-py,P.z-pz);
+    if(S.mode==='play'&&pd3<.88){fireballImpact(b,true);return;}
+    if(b.t>=1)fireballImpact(b,false);});
+  if(S.mode==='menu'||S.mode==='create'||S.mode==='over'){
+    if(D.active)clearDevil();return;}
+  if(!D.active){
+    if(S.mode==='play'&&S.temp>=250)spawnDevil();
+    else return;}
+  var over=devilOver();
+  D.t+=dt;
+  /* onde ele quer ficar: voando na frente do jogador, de um lado pro outro */
+  var fx=Math.sin(camYaw),fz=Math.cos(camYaw),rx=-fz,rz=fx;
+  var orbitR=clamp(6.1-over*.004,4.9,6.1);
+  var sideAmp=D.state==='windup'?D.side:Math.sin(t*.55)*2.3;
+  if(D.state!=='windup')D.side=sideAmp;
+  var wantX=clamp(P.x+fx*orbitR+rx*sideAmp,-10.6,10.6);
+  var wantZ=clamp(P.z+fz*orbitR+rz*sideAmp,-24.2,26.2);
+  var wantY=2.55+(reducedMotion?0:Math.sin(t*2.6)*.28);
+  if(D.state==='enter'){
+    var ek=clamp(D.t/.75,0,1),bounce=1+Math.sin(ek*Math.PI)*.22;
+    devilG.scale.setScalar(Math.max(.01,ek*bounce));
+    D.y=lerp(D.y,wantY,Math.min(1,dt*3.2));
+    if(Math.random()<.7)fireP.burst(D.x,D.y+1,D.z,3,1.6,1.6);
+    if(ek>=1){D.state='hover';devilG.scale.setScalar(1);}}
+  var spd=D.state==='windup'?3.4:clamp(7.5+over*.02,7.5,10.5);
+  var dx=wantX-D.x,dz=wantZ-D.z,dl=Math.hypot(dx,dz);
+  if(dl>.05){var mv=Math.min(dl,spd*dt);D.x+=dx/dl*mv;D.z+=dz/dl*mv;}
+  if(D.state!=='enter')D.y=lerp(D.y,wantY,Math.min(1,dt*4));
+  /* nunca cola no jogador */
+  var pdp=Math.hypot(D.x-P.x,D.z-P.z);
+  if(pdp<3.1&&pdp>.01){D.x=P.x+(D.x-P.x)/pdp*3.1;D.z=P.z+(D.z-P.z)/pdp*3.1;}
+  devilG.position.set(D.x,D.y,D.z);
+  devilG.rotation.y=Math.atan2(P.x-D.x,P.z-D.z);
+  devilG.rotation.z=reducedMotion?0:Math.sin(t*2.2)*.06;
+  devilShadow.position.set(D.x,.035,D.z);
+  devilShadow.scale.setScalar(clamp(1.25-D.y*.1,.6,1.1));
+  /* animação: asas batendo, rabo abanando, perninhas chutando */
+  var flap=reducedMotion?.25:Math.sin(t*15)*.75;
+  devilParts.wingR.rotation.z=.25+flap;devilParts.wingL.rotation.z=-.25-flap;
+  devilParts.tail.rotation.y=reducedMotion?0:Math.sin(t*3.4)*.4;
+  devilParts.legL.rotation.x=Math.sin(t*5.2)*.55;
+  devilParts.legR.rotation.x=-Math.sin(t*5.2)*.55;
+  devilParts.headFlames.forEach(function(f,i){
+    f.scale.y=reducedMotion?1:.85+Math.abs(Math.sin(t*12+i*2.1))*.6;});
+  devilParts.head.rotation.z=reducedMotion?0:Math.sin(t*1.9)*.09;
+  if(S.mode==='fire'){ /* comemorando o churrasco */
+    devilParts.armL.rotation.x=-2.7+Math.sin(t*9)*.35;
+    devilParts.armR.rotation.x=-2.7-Math.sin(t*9)*.35;
+    devilParts.handBall.visible=false;devilMark.visible=false;return;}
+  if(S.mode!=='play')return;
+  /* máquina de arremesso: espera → mira telegrafada → joga → recupera */
+  if(D.state==='hover'){
+    devilParts.armR.rotation.x=lerp(devilParts.armR.rotation.x,-.35+Math.sin(t*3)*.18,Math.min(1,dt*8));
+    devilParts.armL.rotation.x=Math.sin(t*3.4)*.5;
+    devilParts.glow.intensity=lerp(devilParts.glow.intensity,.25,Math.min(1,dt*6));
+    D.throwIn-=dt;
+    if(D.throwIn<=0){D.state='windup';D.t=0;
+      D.windupDur=clamp(.66-over*.0006,.5,.66);
+      devilParts.handBall.visible=true;devilMark.visible=true;
+      tone(320,980,D.windupDur,'sine',.05);}}
+  else if(D.state==='windup'){
+    var wk=clamp(D.t/D.windupDur,0,1);
+    devilParts.armR.rotation.x=lerp(devilParts.armR.rotation.x,-2.65,Math.min(1,dt*11));
+    devilParts.armL.rotation.x=lerp(devilParts.armL.rotation.x,.7,Math.min(1,dt*8));
+    var bs=.25+wk*.95+(reducedMotion?0:Math.sin(t*26)*.07*wk);
+    devilParts.handBall.scale.setScalar(bs);
+    devilParts.glow.intensity=.25+wk*.85;
+    if(Math.random()<.8){var hp=devilParts.handBall.getWorldPosition(new THREE.Vector3());
+      fireP.burst(hp.x,hp.y,hp.z,2,.7,1);}
+    /* mira adiantada só um pouco: quem se mexe escapa */
+    var lead=.42;
+    D.aimX=clamp(P.x+D.pvx*lead,-10.8,10.8);
+    D.aimZ=clamp(P.z+D.pvz*lead,-24.6,26.6);
+    devilMark.position.set(D.aimX,0,D.aimZ);
+    devilParts.markRing.material.opacity=.65+Math.abs(Math.sin(t*13))*.35;
+    var ms=1.25-wk*.25;devilMark.scale.set(ms,1,ms);
+    if(D.t>=D.windupDur){
+      devilParts.handBall.visible=false;devilMark.visible=false;
+      throwFireball();
+      D.state='recover';D.t=0;
+      /* depois de 320° às vezes vem a segunda bola, rapidinha */
+      if(D.pending<=0&&S.temp>320&&Math.random()<clamp((S.temp-320)/170,0,.45))
+        D.pending=1;}}
+  else if(D.state==='recover'){
+    devilParts.armR.rotation.x=lerp(devilParts.armR.rotation.x,-.5,Math.min(1,dt*13));
+    devilParts.armL.rotation.x=Math.sin(t*6)*.6;
+    devilParts.glow.intensity=lerp(devilParts.glow.intensity,.25,Math.min(1,dt*7));
+    if(D.t>=.34){
+      if(D.pending>0){D.pending--;D.state='windup';D.t=0;D.windupDur=.36;
+        devilParts.handBall.visible=true;devilMark.visible=true;
+        tone(420,1050,.34,'sine',.05);}
+      else{D.state='hover';
+        D.throwIn=clamp(2.7-over*.008,1.05,2.7)*(.85+Math.random()*.3);}}}
+}
+
 /* ================= interações ================= */
 var ACTS=[
  {id:'water',x:WATER.x,z:WATER.z,r:2.5,label:'Beber água'},
@@ -1560,7 +1870,7 @@ function reset(){
   S.heat=20;S.time=0;S.wave=0;S.waveIn=19;S.waveHeat=0;S.level=0;S.temp=40;S.maxTemp=40;
   S.fanOn=false;S.fanFire=false;S.fanTimer=0;S.showerOn=false;S.lava=false;
   S.acOn=true;S.poolSoup=false;S.threat=false;S.treeSafe=0;S.seen={};
-  S.treeBurn=0;S.meteorIn=2.5;clearMeteors();restoreTree();
+  S.treeBurn=0;S.meteorIn=2.5;clearMeteors();clearDevil();restoreTree();
   S.cool={water:0,pop:0,coco:0,gole:0,hose:0,ice:0,fan2:0,melon:0,sorvete:0,market:0,tree:0,pool:0};
   S.buff={leque:0,gelado:0};S.fireT=0;S.paused=false;S.goles=3;waterLabel();
   P.y=0;P.vy=0;P.grounded=true;pShadow.scale.setScalar(1);pShadow.material.opacity=.36;
@@ -1733,6 +2043,7 @@ function gameOver(){
       'Chegou a '+Math.round(S.maxTemp)+'° na onda '+Math.max(1,S.level)+
       ' · Recorde '+Math.round(S.bestTemp)+'°';
     document.getElementById('overMsg').textContent=
+      S.maxTemp>=250?'Passou dos 250° e encarou o diabinho. Lenda da Cidade Sol!':
       S.maxTemp>=200?'Sobreviveu até a chuva de meteoros de Jequié. Isso é lenda urbana.':
       S.time<45?'Nem deu tempo de suar direito. O sol agradece.':
       S.maxTemp<70?'Lutou bem, mas Jequié não perdoa ninguém.':
@@ -1789,6 +2100,7 @@ function step(dt){
       TREE.z+(Math.random()-.5)*4.4,3,1,2.6);
   }
   updateMeteors(dt);
+  updateDevil(dt,t); /* diabinho a partir de 250° */
 
   if(S.mode==='create'){
     /* prévia 3D: câmera fixa, personagem parado de frente.
@@ -1868,7 +2180,9 @@ function step(dt){
       toast('Desvie dos círculos vermelhos no chão!',true);},3000);
     tone(196,196,.2,'square',.1);setTimeout(function(){tone(196,98,.5,'square',.1);},230);}
   if(!S.seen.t250&&S.temp>=250){S.seen.t250=1;
-    showBanner('250 GRAUS!\nAgora o bicho pega de verdade');}
+    showBanner('250 GRAUS!\nO diabinho apareceu!');
+    setTimeout(function(){if(S.mode==='play')
+      toast('Desvie das bolas de fogo dele!',true);},3400);}
   if(!S.seen.t320&&S.temp>=320){S.seen.t320=1;
     showBanner(Math.round(S.temp)+'°!\nOs meteoros tão maiores e mais rápidos');}
   /* chuva de meteoros: quanto mais quente, mais frequente e maior */
@@ -1993,6 +2307,7 @@ function step(dt){
   tempEl.textContent=Math.round(S.temp)+'°C';
   tempEl.className='chip'+(S.temp>=100?' hell':S.temp>=62?' hot':'');
   meteorChipEl.style.display=S.temp>=200?'inline-block':'none';
+  meteorChipEl.textContent=S.temp>=250?'DIABINHO!':'METEOROS!';
   waveEl.textContent=S.wave>0?'ONDA '+S.level+'!':'onda em '+Math.ceil(S.waveIn)+'s';
   clockEl.textContent=fmt(S.time);
   var buffTxt=S.buff.gelado>0?' · gelado':S.buff.leque>0?' · leque':'';
@@ -2045,6 +2360,11 @@ window.__jogo={S:S,P:P,look:LOOK,start:startGame,use:useAction,jump:jump,collide
          meteor:function(x,z){return spawnMeteor(
            typeof x==='number'?x:P.x+2.6,typeof z==='number'?z:P.z+1.2);},
          meteors:function(){return meteors.filter(function(m){return m.active;}).length;},
+         devil:function(){return {active:D.active,state:D.state,x:D.x,y:D.y,z:D.z,
+           throws:D.throws,hits:D.hits,
+           balls:fireballs.filter(function(b){return b.active;}).length};},
+         fireball:function(){if(!D.active)spawnDevil();
+           D.aimX=P.x;D.aimZ=P.z;throwFireball();},
          fanFire:function(){S.fanOn=true;setFanFire(true);},
          lava:function(){S.showerOn=true;drops.visible=true;S.level=Math.max(S.level,2);
            S.wave=12;S.temp=Math.max(S.temp,70);updateLava(true);}}};
